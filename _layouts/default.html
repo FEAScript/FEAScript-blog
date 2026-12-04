@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ site.title }}: {{ page.title }}{% endif %}</title>
   <link rel="icon" type="image/x-icon" href="https://feascript.com/assets/favicon.ico" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
   {%- include head.html -%}
 
   <!-- Cloudflare Web Analytics (no cookies) -->
@@ -16,6 +13,21 @@
     data-cf-beacon='{"token": "05b4e168ea71445393c32559f586fe7e"}'
   ></script>
   <style>
+    /* Fonts, self-hosted (SIL Open Font License 1.1; licences in assets/fonts) */
+    @font-face {
+      font-family: "Roboto";
+      font-style: normal;
+      font-weight: 300 700;
+      font-display: swap;
+      src: url("{{ '/assets/fonts/roboto.woff2' | relative_url }}") format("woff2");
+    }
+    @font-face {
+      font-family: "Roboto Mono";
+      font-style: normal;
+      font-weight: 400 500;
+      font-display: swap;
+      src: url("{{ '/assets/fonts/roboto-mono.woff2' | relative_url }}") format("woff2");
+    }
     /* Hide RSS subscribe line */
     .rss-subscribe { display: none; }
 
