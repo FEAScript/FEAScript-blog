@@ -7,7 +7,7 @@ tags: [FEAScript, FEAScript Studio, OpenFOAM, Newsletter]
 mathjax: false
 ---
 
-_This is the first issue of the FEAScript mailing list. [Subscribe here](https://mailchi.mp/e29600955ffe/join-the-mailing-list) to get future updates directly in your inbox._
+_This is the first issue of the FEAScript mailing list. [Subscribe at the end of this post](#maillist) to get future updates directly in your inbox._
 
 ---
 
