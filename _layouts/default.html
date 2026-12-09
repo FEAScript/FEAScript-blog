@@ -282,6 +282,103 @@
     [data-icon="youtube"] {
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'/%3E%3C/svg%3E");
     }
+    /* Mailing list after each post: same text, form and type as the feascript.com #maillist section */
+    .maillist {
+      --ink-strong: #1d1d1d;
+      --muted: #5c5c5c;
+      --faint: #8c8a82;
+      --line: rgba(51, 51, 51, 0.16);
+      --line-strong: rgba(51, 51, 51, 0.32);
+      --gold: #d4aa00;
+      --gold-ink: #8f7200;
+      --font-body: "Roboto", system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 3rem;
+      padding: 4rem 1.5rem;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-body);
+      text-align: center;
+    }
+    .maillist .maillist-eyebrow {
+      margin: 0;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--faint);
+    }
+    .maillist h2 {
+      margin: 1.25rem 0 0;
+      font-size: clamp(2.25rem, 6vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      color: var(--ink-strong);
+    }
+    .maillist h2 .accent {
+      color: var(--gold-ink);
+    }
+    .maillist .lede {
+      max-width: 28rem;
+      margin: 1.25rem 0 0;
+      font-size: 1.125rem;
+      color: var(--muted);
+    }
+    .maillist-form {
+      width: 100%;
+      max-width: 30rem;
+      margin-top: 2rem;
+      text-align: left;
+    }
+    .maillist-form label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+    .maillist-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .maillist-row input[type="email"] {
+      flex: 1;
+      min-width: 14rem;
+      height: 3rem;
+      padding: 0 1rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: #fdfaf2;
+      color: var(--ink-strong);
+      font: inherit;
+    }
+    .maillist-row input[type="email"]:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent);
+    }
+    .maillist-row input[type="submit"] {
+      height: 3rem;
+      padding: 0 1.5rem;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: var(--ink-strong);
+      color: #fdfaf2;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    .maillist-row input[type="submit"]:hover {
+      opacity: 0.8;
+    }
+    .maillist-honeypot {
+      position: absolute;
+      left: -5000px;
+    }
   </style>
 </head>
 
@@ -292,6 +389,30 @@
   <main class="page-content" aria-label="Content">
     <div class="wrapper">
       {{ content }}
+      {%- if page.layout == "post" %}
+      <!-- Mailing list after each post, as on every page of feascript.com -->
+      <section class="maillist" id="maillist">
+        <p class="maillist-eyebrow">Stay in the loop</p>
+        <h2>Join the <span class="accent">mailing list.</span></h2>
+        <p class="lede">Receive project updates and news.</p>
+        <form
+          class="maillist-form"
+          action="https://feascript.us10.list-manage.com/subscribe/post?u=83b4dec50b84e136c2e82c6a4&amp;id=4aa4a60f27&amp;f_id=009362e3f0"
+          method="post"
+          name="mc-embedded-subscribe-form"
+          target="_blank"
+        >
+          <label for="mce-EMAIL">Email address</label>
+          <div class="maillist-row">
+            <input type="email" name="EMAIL" id="mce-EMAIL" autocomplete="email" required value="" />
+            <input type="submit" name="subscribe" value="Subscribe" />
+          </div>
+          <div class="maillist-honeypot" aria-hidden="true">
+            <input type="text" name="b_83b4dec50b84e136c2e82c6a4_4aa4a60f27" tabindex="-1" value="" />
+          </div>
+        </form>
+      </section>
+      {%- endif %}
     </div>
   </main>
 
