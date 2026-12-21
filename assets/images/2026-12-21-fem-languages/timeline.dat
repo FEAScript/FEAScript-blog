@@ -1,0 +1,76 @@
+# A selection of finite element codes by year and language.
+# Each row has a source for its year and language (checked 2026-12-21).
+# lane: 1 Fortran, 2 C++, 3 Python, 4 Julia, 5 Rust, 6 JavaScript
+#
+# NASTRAN 1968: released to NASA in 1968, "written primarily in FORTRAN" (https://en.wikipedia.org/wiki/Nastran)
+# ABAQUS 1978: launch on 1 February 1978, "15,000 lines of FORTRAN" (https://nafems.org/blog/posts/analysis-origins-abaqus)
+# MARC 1971: Marc Analysis Research Corporation founded 1971, first commercial nonlinear FE code
+#   (https://en.wikipedia.org/wiki/MSC_Marc); "written in Fortran IV" (E. Hulst, "An Overview of the MARC General
+#   Purpose Finite Element Program", in C. A. Brebbia (ed.), Finite Element Systems, Springer, 1982; quote seen through
+#   the search index, chapter paywalled). The public MSC.Marc 2001 manual describes its files as "FORTRAN units".
+# ADINA 1974: development started in 1974 by K. J. Bathe (https://en.wikipedia.org/wiki/ADINA); "written using
+#   standard FORTRAN IV" (Bathe et al., Nuclear Engineering and Design 46, 1978, 429-455).
+# DYNA3D 1976: "Manual released in August, 1976" (D. J. Benson, "The History of LS-DYNA",
+#   https://www.d3view.com/wp-content/uploads/2007/06/benson.pdf); "The programming is in FORTRAN IV"
+#   (J. O. Hallquist, UCID-17268 Rev. 1, 1979, https://www.osti.gov/servlets/purl/5851407).
+# Radioss 1986: "MECALOG 1986 - RADIOSS 2D", "Conversion in Fortran 90" in the 1990s (F. Arnaudeau, "Radioss 27 years",
+#   Altair, 2013, https://speakerdeck.com/altairhyperworks/radioss-27-years-francis-arnaudeau-altair); programming
+#   language Fortran (https://en.wikipedia.org/wiki/Radioss). Fork OpenCourant: 88.9% Fortran by GitHub, 2026-12-21.
+# Code_Aster 1989: "Copyright 1989-2026 EDF" (https://codeaster.readthedocs.io/en/latest/copyright.html); GitLab counts
+#   57.8% Fortran and 25.0% Python (https://gitlab.com/codeaster/src, 2026-12-21).
+# Netgen/NGSolve 1997: J. Schöberl, "NETGEN - An advancing front 2D/3D-mesh generator based on abstract rules",
+#   Computing and Visualization in Science 1, 1997 (the year is Netgen's; NGSolve was built on top of it later).
+#   GitHub counts NGSolve as 87.7% C++ and 7.5% Python (https://github.com/NGSolve/ngsolve, 2026-12-21).
+# OpenSees 1998: "under development by PEER since 1998" (F. McKenna, OpenSees workshop slides,
+#   https://opensees.berkeley.edu/OpenSees/workshops/OpenSeesWorkshop.pdf); "primarily written in C++"
+#   (https://en.wikipedia.org/wiki/OpenSees).
+# Elmer 1995: "1995 Elmer development was started", "~3/4 in Fortran" (CSC Elmer course slides, June 2017,
+#   https://mirrors.nic.funet.fi/index/elmer/courses/course_june2017/SlidePresentations/1-ElmerIntro.pdf)
+# deal.II 1997: rewrite "started in late 1997", C++ (https://arxiv.org/abs/1910.13247)
+# COMSOL 2003: FEMLAB 3.0, announced in Machine Design on 2003-12-11, renamed COMSOL Multiphysics in 2005; "V3 is written in C++ and Java" and runs without
+#   MATLAB (https://www.machinedesign.com/archive/multidiscipline-analyses-made-easier). The 1998 and 2001 FEMLAB
+#   versions were MATLAB toolboxes (https://scientific-computing.com/feature/widening-finite-element-bounds).
+# libMesh 2002: "first created ... in March 2002", C++ (https://libmesh.github.io)
+# MOOSE 2008: initial release 10 June 2008, C++ (https://en.wikipedia.org/wiki/MOOSE_%28software%29)
+# FreeFEM 1992: first version (MacFem, 1987) in Pascal; "In 1992 it was re-written in C++ and named FreeFem"
+#   (https://en.wikipedia.org/wiki/FreeFem%2B%2B; F. Hecht, J. Numer. Math. 20, 2012)
+# CalculiX 1998: "Copyright (C) 1998 Guido Dhondt and Klaus Wittig" (https://www.calculix.de/); solver ccx 2.24 source
+#   (http://www.dhondt.de/ccx_2.24.src.tar.bz2) has 987 .f files (252,043 lines) and 190 .c files (80,670 lines),
+#   counted on 2026-12-21
+# MFEM 2010: "The initial open-source release of the library was in 2010", C++ (https://arxiv.org/abs/1911.09220)
+# FEniCS UFL 2012: UFL paper, "embedded language (DSEL) in Python" (https://arxiv.org/abs/1211.4047, v1 Nov 2012)
+# Firedrake 2016: ACM TOMS paper, December 2016 (https://arxiv.org/abs/1501.01809)
+# scikit-fem 2017: first PyPI release 0.1.0 on 2017-12-25 (https://pypi.org/project/scikit-fem/)
+# Gridap 2019: first GitHub release v0.2.0 on 2019-07-01 (https://github.com/gridap/Gridap.jl/releases)
+# fenris 2021: first crates.io release on 2021-04-06 (https://crates.io/crates/fenris)
+# FERS 2024: first PyPI release 0.1.0 on 2024-08-22; engine in Rust (https://pypi.org/project/fers_calculations/)
+# FieldCraft 2026: repository created 2026-10-13, 98.3% Rust by GitHub (https://github.com/tangency-labs/fieldcraft,
+#   checked 2026-12-21)
+# FEAScript 2023: repository created 2023-07-11, JavaScript (https://github.com/FEAScript/FEAScript-core)
+#
+# year  lane  label
+1968  1  "NASTRAN"
+1978  1  "ABAQUS"
+1995  1  "Elmer"
+2003  2  "COMSOL"
+1997  2  "deal.II"
+2002  2  "libMesh"
+2008  2  "MOOSE"
+2010  2  "MFEM"
+2012  3  "FEniCS (UFL)"
+2016  3  "Firedrake"
+2017  3  "scikit-fem"
+2019  4  "Gridap"
+2021  5  "fenris"
+2024  5  "FERS"
+2023  6  "FEAScript"
+1992  2  "FreeFEM"
+1998  1  "CalculiX"
+1971  1  "MARC"
+1974  1  "ADINA"
+1976  1  "DYNA3D (LS-DYNA)"
+1986  1  "Radioss"
+1989  1  "Code_Aster"
+1997  2  "Netgen/NGSolve"
+1998  2  "OpenSees"
+2026  5  "FieldCraft"

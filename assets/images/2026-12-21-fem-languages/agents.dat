@@ -1,0 +1,20 @@
+# How well AI agents set up and run simulations, from two published benchmarks (checked 2026-12-21).
+#
+# FEABench: N. Mudur et al., arXiv:2504.06260 (2025), 15 "Gold" problems.
+#   88%: "Our best performing strategy generates executable API calls 88% of the time" (abstract).
+#        Executability = executable lines as a fraction of parsed API calls (Section 4).
+#   1/15: COMSOL agent passed the 'Strict' cut (valid answer within 10%) "for a single problem";
+#        the authors note the value was a COMSOL default temperature, "an indicator of the solution
+#        not being solved correctly" (Section 5.2).
+#   4/15: Python SWE-agent: "only able to compute a solution that passes the 'Strict' cut for 4 problems" (Section 5.2).
+# FoamBench: J. Shi and T. Zhang, arXiv:2609.03718 (2026), 110 OpenFOAM cases; success means the
+#   NMSE against the reference fields is below the benchmark threshold.
+#   71.8%: "R <= 2 already lifts the success rate to 71.8%" (one mesh call plus one solver call, no repair).
+#   96.4%: "The curve plateaus at R <= 10 with 96.4%" (with repair rounds).
+#
+# label  percent  highlight
+"API code\nthat runs\n(COMSOL)"      88.0   0
+"Answers\nwithin 10%\n(COMSOL)"     6.7    0
+"Answers\nwithin 10%\n(Python)"     26.7   0
+"No repair\nround"    71.8   0
+"With repair\nrounds"  96.4   1
