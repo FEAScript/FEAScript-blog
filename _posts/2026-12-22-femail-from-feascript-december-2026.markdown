@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "FEMail from FEAScript (December 2026)"
+title: "FEMail from FEAScript (J̶u̶l̶y̶ December 2026)"
 date: 2026-12-22
 categories: [News]
 tags: [FEAScript, Tri's Lab, kidvo, OpenCAD, Contributors, Newsletter]
 mathjax: false
 ---
 
-_This is the second issue of the FEAScript mailing list. [Subscribe at the end of this post](#maillist) to get future updates directly in your inbox._
+_Yes, the mail said July in its subject. It was December. This is the second issue of the FEAScript mailing list. [Subscribe at the end of this post](#maillist) to get future updates directly in your inbox._
 
 ---
 
