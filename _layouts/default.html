@@ -388,6 +388,20 @@
       position: absolute;
       left: -5000px;
     }
+
+    /* Phones: long links wrap, and a long equation scrolls sideways on its own instead of widening the page.
+       MathJax sets a min-width on numbered equations; half of its 1em margin becomes padding, so the tops
+       of tall glyphs are not cut off and the spacing stays the same */
+    .post-content a {
+      overflow-wrap: anywhere;
+    }
+    mjx-container[display="true"] {
+      min-width: 0 !important;
+      margin: 0.5em 0 !important;
+      padding: 0.5em 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
   </style>
 </head>
 
