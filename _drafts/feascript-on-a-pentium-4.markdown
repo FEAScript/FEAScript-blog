@@ -6,7 +6,7 @@ categories: [Benchmarks]
 tags: [FEAScript, FEM, JavaScript, Node.js, Benchmarks, Retro]
 ---
 
-<!-- DRAFT. Numbers are from the runs of 24 December 2026, published in FEAScript-benchmark (retro/).
+<!-- DRAFT. Numbers are from the runs of 23 December 2026, published in FEAScript-benchmark (retro/).
      TODO: add a photo of maeon; decide whether to wait for the 0.5.0 run on the same machine. -->
 
 ## A Fair Warning First
@@ -78,7 +78,7 @@ With 0.3.1, the frontal solver runs out of memory on the 13,041-node fin: a 32-b
 
 ## And in the Browser?
 
-FEAScript runs in the browser too, so we ran the same cases in Firefox ESR 140. It works, but here the old machine shows its age: each fresh browser takes about 50 s to start, and the solves were 4 to 25 times slower than in Node.js on the same machine. On the N100 the two are within about 2 times of each other. A modern browser expects more memory than this machine has.
+FEAScript runs in the browser too, so we ran the same cases in Firefox ESR 140. It works, but here the old machine shows its age: each fresh browser takes about 50 s to start, and the solves were 3 to 25 times slower than in Node.js on the same machine. On the N100 the two are within about 2 times of each other. A modern browser expects more memory than this machine has.
 
 ---
 
