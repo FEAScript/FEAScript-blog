@@ -17,7 +17,7 @@ This post is about a computer from 2001. Nobody should run simulations on it tod
 
 ## The Machine
 
-maeon is a beige desktop from the Pentium 4's first year:
+Our machine is called maeon. It is a beige desktop from 2001, the first full year of the Pentium 4:
 
 - **CPU:** Intel Pentium 4 at 1.9 GHz (Willamette), one core, 256 KB of L2 cache
 - **Memory:** 1 GB of PC133 SDRAM on an Intel 845 board, about 560 MB/s measured with STREAM
@@ -30,7 +30,7 @@ The memory is the weak point. A current laptop moves data from RAM tens of times
 
 ## What We Ran
 
-The same three benchmarks we run on every release [^2], with FEAScript alone:
+The same three benchmarks we run on every release [^2]. Usually we compare FEAScript with Elmer and scikit-fem, but this time we ran only FEAScript:
 
 - **2D fin:** heat conduction on structured meshes, up to 51,681 nodes
 - **2D fin, Gmsh meshes:** the same fin on triangle and quadrilateral meshes from Gmsh, up to 89,209 nodes
