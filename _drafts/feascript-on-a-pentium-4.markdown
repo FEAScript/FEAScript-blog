@@ -36,13 +36,13 @@ The same three benchmarks we run on every release [^2], with FEAScript alone:
 - **2D fin, Gmsh meshes:** the same fin on triangle and quadrilateral meshes from Gmsh, up to 89,209 nodes
 - **Lid-driven cavity:** Stokes flow with Taylor–Hood elements, up to 9,409 nodes
 
-We used the released packages from npm, 0.3.1 and 0.4.0, each case in a fresh process, with the median of five runs. A run was stopped if it pushed more than 150 MB into swap or took more than 10 minutes.
+We used the released packages from npm, 0.3.1 and 0.4.0, each case in a fresh process. The times are the median of five runs, or a single run when a solve takes more than about 20 s. A run was stopped if it pushed more than 150 MB into swap or took more than 10 minutes.
 
 ---
 
 ## Same Answers, Bit for Bit
 
-The first thing we checked: does a 32-bit CPU from 2001 get the same answer? We solved every case of 0.4.0 again on a 64-bit PC and compared the nodal values. The largest difference, over all 65 cases, is zero. JavaScript numbers are IEEE 754 doubles everywhere, and the Pentium 4 has SSE2, so Node.js does the same arithmetic in the same order on both.
+The first thing we checked: does a 32-bit CPU from 2001 get the same answer? We took every case that 0.4.0 solved in Node.js, solved it again on a 64-bit PC and compared the nodal values. The largest difference, over all 65 cases, is zero. JavaScript numbers are IEEE 754 doubles everywhere, and the Pentium 4 has SSE2, so Node.js does the same arithmetic in the same order on both.
 
 ---
 
@@ -78,7 +78,7 @@ With 0.3.1, the frontal solver runs out of memory on the 13,041-node fin: a 32-b
 
 ## And in the Browser?
 
-FEAScript runs in the browser too, so we ran the same cases in Firefox ESR 140. It works, but here the old machine shows its age: each fresh browser takes about 50 s to start, and the solves were 3 to 25 times slower than in Node.js on the same machine. On the N100 the two are within about 2 times of each other. A modern browser expects more memory than this machine has.
+FEAScript runs in the browser too, so we ran 23 of the cases in Firefox ESR 140. It works, but here the old machine shows its age. Each fresh browser takes about 50 s to start, and 17 of the 23 cases finished: the six largest did not make it in 10 minutes. The solves that finished were 3 to 25 times slower than in Node.js on the same machine. On the N100, the same cases take between 0.6 and 3.6 times the time of Node.js. A modern browser expects more memory than this machine has.
 
 ---
 
