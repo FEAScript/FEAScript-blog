@@ -1,0 +1,11 @@
+# Data of statements.gp: JavaScript statements that one solve of the fin executes in FEAScript Flashback 0.4.3 (quadratic
+# elements, frontal solver). Counted in Node.js with a counter in front of every statement of the converted file.
+# It is an estimate for Internet Explorer 6, which may count in a different way.
+# nodes  statements
+45     40733
+153    166359
+561    860529
+1225   2568785
+1653   4007880
+2145   5968549
+2701   8571386

@@ -1,0 +1,28 @@
+# Data of timeline.gp: finite elements on the web (lane 1) and the browser (lane 2).
+# Sources (all in the references of the post):
+# Net //ELLPACK 1997: Markus et al., "Scientific computing via the Web: the Net Pellpack PSE server", 4(3), 43-51, 1997
+# HFEM 1998: first version October 1998 (HFEM page, R. Kouhia)
+# Oklahoma 2000: Ranga and Gramoll, ASEE Annual Conference, June 2000
+# Lund 2000: Eriksson and Burman, ANSYS 2000 Technical Conference
+# B2BFEA.com 2001: Bianchini, NAFEMS World Congress, April 2001
+# Virginia Tech 2006: Sagi Venkata Naga, Master's thesis
+# FEAScript 2023: repository created 2023-07-11
+# Browser: Wikipedia (Windows 98, Internet Explorer 6, Canvas element, V8, WebGL, ECMAScript version history), ECMA-262
+#   3rd edition, Mozilla release notes (Firefox 2.0.0.20), Oracle (Java and Chrome 45)
+# year  lane  label
+1997.0  1  "Net //ELLPACK · Java and a server"
+1998.8  1  "HFEM · Fortran, on the PC"
+2000.4  1  "Oklahoma beam · Java applet"
+2000.6  1  "Lund · ANSYS on a server"
+2001.3  1  "B2BFEA.com · Ansys on a server"
+2006.1  1  "Virginia Tech · Java applet"
+2023.5  1  "FEAScript · JavaScript"
+1998.5  2  "Windows 98"
+1999.9  2  "JavaScript standard, 3rd edition"
+2001.6  2  "Internet Explorer 6"
+2004.5  2  "Canvas"
+2008.7  2  "Chrome and V8"
+2008.9  2  "Firefox 2.0.0.20"
+2011.2  2  "WebGL 1.0"
+2015.4  2  "ECMAScript 2015: classes, Map"
+2015.7  2  "Chrome drops Java applets"

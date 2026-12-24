@@ -1,0 +1,7 @@
+# Data of download.gp. Bytes, and seconds at 56,000 bit/s (bytes * 8 / 56000), the best case of a modem of that time.
+# Flashback page: the six files of FEAScript-benchmark/retro/flashback/site, compressed with gzip -9 and as they are.
+# HFEM: hfem.exe from its page, downloaded in December 2026.
+# bytes  label
+97453   "Flashback page, compressed"
+374496  "Flashback page"
+643118  "HFEM program"
