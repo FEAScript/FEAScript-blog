@@ -1,7 +1,7 @@
 # NOTICE
 
 FEAScript blog
-Copyright (c) 2025-2026 FEAScript
+Copyright (c) 2025-2027 FEAScript
 
 The FEAScript blog is built and displayed with the following third-party software:
 
