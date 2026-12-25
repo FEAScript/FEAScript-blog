@@ -40,7 +40,9 @@ Three lessons, from the largest to the smallest:
 
 ## A possible second part: FEAScript in DOS
 
-Tried on 25 December 2026, in DOSBox only: FEAScript 0.4.3, converted for old browsers, runs in plain DOS inside Duktape, a small JavaScript engine in C. All six meshes gave the right answer with 16 MB of memory, and the three smallest ones with 4 MB. It has not been run on a real PC.
+Tried on 25 December 2026, in DOSBox only: FEAScript 0.4.3, converted for old browsers, runs in plain DOS inside Duktape, a small JavaScript engine in C. All six meshes gave the right answer with 8 MB of memory, and the four smallest ones (up to 441 nodes) with 4 MB. It has not been run on a real PC.
+
+Duktape does not translate JavaScript to machine code, so it is much slower than Node.js. On the same Ryzen, in Linux, it needs 417 ms for the 1,681 nodes, about 40 times longer than Node.js. That is still less than the 514 ms of the better full-matrix Fortran in the same session: the method wins even without a fast JavaScript engine.
 
 ## Still to do
 
@@ -48,5 +50,4 @@ Tried on 25 December 2026, in DOSBox only: FEAScript 0.4.3, converted for old br
 - [ ] Run them with the normal build of FEAScript too
 - [ ] A figure of the front moving through the mesh
 - [ ] Count the calculations of the frontal solver, against about 3.2 billion for the full matrix
-
-The code and the results are in [retro-compute-tests](https://github.com/nikoscham/retro-compute-tests).
+- [ ] Add the link to the code and the results, once their repository is public
