@@ -20,7 +20,7 @@ A fair warning first. Nobody should run simulations on this computer today, and 
 
 Our machine is called maeon. It is a desktop built around parts from 2001, the first full year of the Pentium 4:
 
-- **CPU:** Intel Pentium 4 at 1.9 GHz (Willamette), one core, 256 KB of L2 cache. Intel launched it on 27 August 2001, at $375 each if you bought 1,000 [^1]
+- **CPU:** Intel Pentium 4 at 1.9 GHz (Willamette), one core, 256 KB of L2 cache. Intel launched it on 27 August 2001, at a wholesale price of $375 [^1]
 - **Memory:** 1 GB of PC133 SDRAM, on a board with the Intel 845 chipset
 - **System:** antiX 26, 32-bit, with Linux 5.10
 - **JavaScript:** Node.js 20.20.2 and Firefox ESR 140.13, both 32-bit
@@ -237,7 +237,7 @@ Give a star on [GitHub](https://github.com/FEAScript/FEAScript-core).
 
 ## References
 
-[^1]: Intel. "Intel Pentium 4 processor at 2 GHz." Press release, 27 August 2001. [Copy in the Wayback Machine](https://web.archive.org/web/20250708151503/https://www.intel.com/pressroom/archive/releases/2001/20010827comp.htm).
+[^1]: Intel. "Intel Pentium 4 processor at 2 GHz." Press release, 27 August 2001. The price is per processor, in orders of 1,000. [Copy in the Wayback Machine](https://web.archive.org/web/20250708151503/https://www.intel.com/pressroom/archive/releases/2001/20010827comp.htm).
 [^2]: J. D. McCalpin. "STREAM: Sustainable Memory Bandwidth in High Performance Computers." University of Virginia. [https://www.cs.virginia.edu/stream/](https://www.cs.virginia.edu/stream/).
 [^3]: W. A. Wulf and S. A. McKee. "Hitting the memory wall: implications of the obvious." ACM SIGARCH Computer Architecture News 23(1), 20–24, 1995. [https://doi.org/10.1145/216585.216588](https://doi.org/10.1145/216585.216588).
 [^4]: Y. Guo. "Discontinuation of V8 support for Intel chips without SSE2/CMOV." v8-users mailing list, 9 May 2014. [https://groups.google.com/g/v8-users/c/cIVgTxcDrNI](https://groups.google.com/g/v8-users/c/cIVgTxcDrNI).
