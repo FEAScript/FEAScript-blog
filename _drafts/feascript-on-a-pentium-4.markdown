@@ -148,9 +148,11 @@ The first row has a nice story behind it. The frontal method was published by Br
 
 Our solver in 0.3.1 did the elimination, but it set aside space for a front as wide as the whole problem. For 13,041 nodes, this is a table of 13,041 by 13,041 numbers, or 1.36 GB. The PC has 1 GB in total, and a 32-bit Node.js gives up at about 700 MB. It never had a chance.
 
+Irons knew this problem well. In his paper, he writes that "the size of the problem has often been severely limited by the storage available" for the working area that holds the front [^18]. He was writing about the computers of 1970, but it is a good description of our PC too.
+
 In 0.4.0, the solver first checks how wide the front will really be [^19]. For this mesh, the answer is 83. A table of 83 by 83 numbers takes 55 KB.
 
-From 1.36 GB to 55 KB for the front, for the same problem. (The whole process, with Node.js itself, now peaks at 71 MB.) On a big computer, the old version simply worked, only slowly: the N100 needed 30 s, and nobody would have called it broken. On this PC it was the difference between a result and no result. Irons had solved this in 1970. We only had to follow the instructions.
+From 1.36 GB to 55 KB for the front, for the same problem. (The whole process, with Node.js itself, now peaks at 71 MB.) On a big computer, the old version simply worked, only slowly: the N100 needed 30 s, and nobody would have called it broken. On this PC it was the difference between a result and no result. Irons had solved this in 1970: his program also goes through the elements once before the real work, to follow which unknowns are active. We only had to follow the instructions.
 
 ### The order matters
 
