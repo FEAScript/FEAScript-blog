@@ -6,9 +6,6 @@ categories: [Benchmarks]
 tags: [FEAScript, FEM, JavaScript, Node.js, Benchmarks, Retro]
 ---
 
-<!-- DRAFT. Numbers are from the runs of 23 December 2026, published in FEAScript-benchmark (retro/).
-     TODO: add a photo of maeon; decide whether to wait for the 0.5.0 run on the same machine. -->
-
 ## A Fair Warning First
 
 This post is about a computer from 2001. Nobody should run simulations on it today, and its times tell you nothing about how fast FEAScript is on the laptop you are reading this on. We ran it because we wanted to know how far back FEAScript works, and because it was fun.
@@ -17,7 +14,9 @@ This post is about a computer from 2001. Nobody should run simulations on it tod
 
 ## The Machine
 
-Our machine is called maeon. It is a beige desktop from 2001, the first full year of the Pentium 4:
+<img src="/assets/images/2026-12-28-pentium-4/maeon.jpg" width="300" alt="The front of maeon: a white and grey tower with a CD-RW drive, a floppy drive and an Intel Inside Pentium 4 badge">
+
+Our machine is called maeon. It is a desktop built around parts from 2001, the first full year of the Pentium 4:
 
 - **CPU:** Intel Pentium 4 at 1.9 GHz (Willamette), one core, 256 KB of L2 cache
 - **Memory:** 1 GB of PC133 SDRAM on an Intel 845 board, about 560 MB/s measured with STREAM
