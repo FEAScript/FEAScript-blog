@@ -35,7 +35,7 @@ Does it still hold today? Yes. In the last 20 years, the peak speed of server ha
 
 ## The Oldest PC That Can
 
-Why a Pentium 4, and not something even older? Because this is where the road ends.
+Why a Pentium 4, and not something even older? Because for today's Node.js, this is where the road ends.
 
 Node.js runs JavaScript with V8, the engine of Chrome. In 2014, V8 dropped the Intel processors without SSE2 [^4], a set of instructions for double precision numbers. The first processor with SSE2 was the Pentium 4 [^5]. So a Pentium III, only a little older, cannot run a normal build of today's Node.js. Ours can, just.
 
