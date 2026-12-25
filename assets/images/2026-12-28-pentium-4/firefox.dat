@@ -1,0 +1,6 @@
+# First solve on the Pentium 4 (s), FEAScript 0.4.0: case, Node.js, Firefox ESR 140
+"Fin, 3,321 nodes, frontal" 3.486 15.095
+"Fin, 13,041 nodes, sparse LU" 10.564 104.199
+"Fin, 13,041 nodes, frontal" 7.511 186.080
+"Cavity, 1,089 nodes, sparse LU" 7.404 55.283
+"Cavity, 4,225 nodes, sparse LU" 44.047 511.336

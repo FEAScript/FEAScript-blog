@@ -1,0 +1,6 @@
+# Solve time on the Pentium 4 (s): case, 0.3.1, 0.4.0
+"Fin, linear 80×40, frontal" 10.908 3.486
+"Fin, quadratic 20×10, frontal" 12.929 1.832
+"Fin, linear 320×160, sparse LU" 47.972 41.008
+"Cavity 16×16, sparse LU" 15.372 7.404
+"Cavity 24×24, sparse LU" 39.451 12.624
