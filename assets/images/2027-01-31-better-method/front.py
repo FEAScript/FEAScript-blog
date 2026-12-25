@@ -1,3 +1,10 @@
+# ════════════════════════════════════════════════════════════════
+#  FEAScript Blog
+#  Finite Element Simulation in JavaScript
+#  https://blog.feascript.com
+#  CC BY 4.0 License © 2025–2027 FEAScript
+# ════════════════════════════════════════════════════════════════
+
 """Draw front.svg from front.dat: python3 front.py
 
 Needs figure_style.py of FEAScript-website, in a folder next to this repository.
