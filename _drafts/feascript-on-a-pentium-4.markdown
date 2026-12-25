@@ -16,7 +16,7 @@ A fair warning first. Nobody should run simulations on this computer today, and 
 
 ## The Machine
 
-<img src="/assets/images/2026-12-28-pentium-4/maeon.jpg" width="300" alt="The front of maeon: a white and grey tower with a CD-RW drive, a floppy drive and an Intel Inside Pentium 4 badge">
+<img src="/assets/images/2026-12-28-pentium-4/maeon.jpg" width="300" alt="The front of maeon: a white and gray tower with a CD-RW drive, a floppy drive and an Intel Inside Pentium 4 badge">
 
 Our machine is called maeon. It is a desktop built around parts from 2001, the first full year of the Pentium 4:
 

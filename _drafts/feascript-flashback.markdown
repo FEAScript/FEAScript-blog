@@ -77,7 +77,7 @@ It would have been easy to write a small solver in old JavaScript and call it FE
 
 - **The syntax** is converted by Babel [^7], down to the JavaScript of 1999.
 - **The missing functions** are added by a small file written for this. A typed array, for example, becomes a normal array filled with zeros.
-- **The plot** is made of small coloured boxes, hundreds of them, because that is what the browser can draw.
+- **The plot** is made of small colored boxes, hundreds of them, because that is what the browser can draw.
 
 One bug needed special care. In the old Internet Explorer, the name of a function can leak out and replace another variable with the same name. The developer Juriy Zaytsev documented it in detail, and puts it politely: "JScript doesn't agree with specs on this one" [^8]. (JScript is Microsoft's JavaScript.) In a compressed library, where everything is called `e` or `t`, that is a real danger, so the build removes those names.
 
@@ -131,7 +131,7 @@ So this shows that the code can run without anything modern. It does not show th
 
 ### Why the same bits?
 
-This was not guaranteed. Processors of that time did their arithmetic in an old floating-point unit, the x87, which can keep 80 bits for a number while it works. Newer programs use a different unit, which works with 64. The same sum can then be rounded twice instead of once, and the last bit can change. D. Monniaux describes many such surprises in a paper with a good title, "The pitfalls of verifying floating-point computations" [^12].
+This was not guaranteed. As we saw in the last post, processors of that time had an old floating-point unit, the x87, which can keep 80 bits for a number while it works. Newer programs use a different unit, which works with 64. The same sum can then be rounded twice instead of once, and the last bit can change. D. Monniaux describes many such surprises in a paper with a good title, "The pitfalls of verifying floating-point computations" [^12].
 
 We looked inside the JavaScript engine of Firefox 2. It has only the old floating-point instructions, and none of the newer ones for double precision. So the old arithmetic was already part of this test, and the bits were still the same.
 
@@ -248,7 +248,7 @@ _The files as they are today, at the full speed of the modem. Real lines were sl
 
 _Counted in Node.js, on the converted file. Internet Explorer may count in a different way, so take it as an estimate._
 
-**9:05. The answer.** The picture is made of coloured boxes, and the top left corner is at 81.3 °C. The engineer changes the convection coefficient, solves again, and prints the page. Then the best part: the address of the page goes in an e-mail to a colleague, who opens the same model, with the same solver, and gets the same numbers.
+**9:05. The answer.** The picture is made of colored boxes, and the top left corner is at 81.3 °C. The engineer changes the convection coefficient, solves again, and prints the page. Then the best part: the address of the page goes in an e-mail to a colleague, who opens the same model, with the same solver, and gets the same numbers.
 
 That last step is the one I like. In 2001 you could send a result. Sending the model together with its solver, in one line of text, was something else.
 
@@ -264,7 +264,7 @@ So a solver in the browser of 2001 would not have replaced anything. It would ha
 
 ---
 
-## So what did we learn?
+## So What Did We Learn?
 
 Mostly we did this because it was fun. But I see three lessons.
 
