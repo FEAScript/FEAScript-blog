@@ -31,6 +31,23 @@ Three lessons, from the largest to the smallest:
 - **The language:** JavaScript to Fortran, both frontal: about 10 times
 - **The order of two loops:** rows to columns, the same calculations: about 2 times
 
+## Why: count the calculations
+
+![Three steps of the frontal solver on the mesh of 400 elements: after 90, 210 and 330 elements, the front is a thin line of 43 nodes that moves from left to right, with the eliminated nodes behind it](/assets/images/2027-01-31-better-method/front.svg)
+
+The front is the line of nodes that still wait for an element. Behind it, every node is done. The front never holds more than 47 of the 1,681 nodes, so each elimination works on a matrix of at most 47 rows.
+
+| Nodes | Full matrix (million) | Frontal (million) | Times fewer |
+|---:|---:|---:|---:|
+| 441 | 57 | 0.48 | 120 |
+| 961 | 593 | 2.1 | 277 |
+| 1,681 | 3,171 | 6.3 | 500 |
+
+- These are the additions, subtractions, multiplications and divisions of the elimination and the back substitution. The full matrix comes from the formula in `laplace2dfem.f`, and the frontal from a counter added to a copy of `frontal.f`
+- The element matrices are not in the table. They need about 2 million more for the largest mesh, with both methods
+- The count explains the time: 500 times fewer calculations, about 470 times faster
+- The gain grows with the mesh. From 961 to 1,681 nodes, the full matrix needs 5.3 times more calculations and the frontal solver 3.0 times more
+
 ## Say it honestly
 
 - The full-matrix program is the simplest one, not what a Fortran programmer would use for real work
@@ -48,6 +65,4 @@ Duktape does not translate JavaScript to machine code, so it is much slower than
 
 - [ ] Run the same four on maeon, the Pentium 4
 - [ ] Run them with the normal build of FEAScript too
-- [ ] A figure of the front moving through the mesh
-- [ ] Count the calculations of the frontal solver, against about 3.2 billion for the full matrix
 - [ ] Add the link to the code and the results, once their repository is public
