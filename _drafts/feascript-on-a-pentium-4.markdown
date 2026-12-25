@@ -16,7 +16,7 @@ A fair warning first. Nobody should run simulations on this computer today, and 
 
 ## The Machine
 
-<img src="/assets/images/2026-12-28-pentium-4/maeon.jpg" width="300" style="display: block; margin: 0 auto;" alt="The front of maeon: a white and grey tower with a CD-RW drive, a floppy drive and an Intel Inside Pentium 4 badge">
+<img src="/assets/images/2026-12-28-pentium-4/maeon.jpg" width="300" alt="The front of maeon: a white and grey tower with a CD-RW drive, a floppy drive and an Intel Inside Pentium 4 badge">
 
 Our machine is called maeon. It is a desktop built around parts from 2001, the first full year of the Pentium 4:
 
@@ -28,6 +28,8 @@ Our machine is called maeon. It is a desktop built around parts from 2001, the f
 The processor is not the weak point. The memory is. STREAM, the standard test for memory bandwidth [^2], gives about 620 MB/s. At that speed, the processor needs more than a second and a half just to read its own 1 GB once.
 
 This is an old problem with a good name. In 1995, W. Wulf and S. McKee warned that processors were improving much faster than memory, and that one day programs would mostly wait for it. They called it "hitting the memory wall" [^3]. A finite element solver, which moves a lot of numbers and does little with each one, is a good way to hit it.
+
+Does it still hold today? Yes. In the last 20 years, the peak speed of server hardware grew 3 times every two years, and the memory bandwidth only 1.6 times [^20]. Even the biggest computers feel it. LineShine, the fastest supercomputer of November 2026, reaches 2,198 petaflops in the usual test, with a dense matrix. In HPCG, a test that solves a sparse system and is closer to what a finite element code does, it reaches 22 [^21]. That is 1%. Caches and faster memory have moved the wall, but it is still there.
 
 ---
 
@@ -123,6 +125,8 @@ One effect is much easier to see on a slow computer. A JavaScript engine does no
 | Fin, linear 160×80, sparse LU | 13,041 | 10.6 | 10.8 |
 
 With 1,033 nodes, the second solve is 13 times faster than the first. With 13,041 nodes, there is no difference. On a modern PC the same thing happens, but it lasts a fraction of a second, so nobody notices.
+
+I wrote about this compiler, TurboFan, in 2025, when I asked if JavaScript is fast enough for scientific computing. The measurements I cited there show it close to C++ for tasks like matrix operations [^22]. That is still true, but there is a condition I did not mention: the code has to warm up first.
 
 ---
 
@@ -252,3 +256,6 @@ Give a star on [GitHub](https://github.com/FEAScript/FEAScript-core).
 [^17]: V8. "Launching Ignition and TurboFan." 15 May 2017. [https://v8.dev/blog/launching-ignition-and-turbofan](https://v8.dev/blog/launching-ignition-and-turbofan).
 [^18]: B. M. Irons. "A frontal solution program for finite element analysis." International Journal for Numerical Methods in Engineering 2(1), 5–32, 1970. [https://doi.org/10.1002/nme.1620020104](https://doi.org/10.1002/nme.1620020104). For the method and its use on computers with little memory: Wikipedia. "Frontal solver." [https://en.wikipedia.org/wiki/Frontal_solver](https://en.wikipedia.org/wiki/Frontal_solver).
 [^19]: FEAScript. "Changelog", version 0.4.0, 13 November 2026. [https://github.com/FEAScript/FEAScript-core/blob/main/CHANGELOG.md](https://github.com/FEAScript/FEAScript-core/blob/main/CHANGELOG.md).
+[^20]: A. Gholami et al. "AI and Memory Wall." IEEE Micro 44(3), 33–39, 2024. [https://arxiv.org/abs/2403.14123](https://arxiv.org/abs/2403.14123).
+[^21]: TOP500. "HPCG – November 2026." [https://top500.org/lists/hpcg/2026/11/](https://top500.org/lists/hpcg/2026/11/). About the test: [https://www.hpcg-benchmark.org/](https://www.hpcg-benchmark.org/).
+[^22]: N. Chamakos. "JavaScript for Scientific Computations: Oxymoron or a Real Possibility?" FEAScript blog, 4 April 2025. [https://blog.feascript.com/opinion/2025/04/04/javascript-for-scientific-computations.html](/opinion/2025/04/04/javascript-for-scientific-computations.html).
