@@ -210,7 +210,7 @@ Why so slow? I do not know. It is not simply Firefox, because on the N100 the sa
 
 **The algorithm beats the hardware.** Going from the Pentium 4 to the N100 gives about a factor of ten. Going from 0.3.1 to 0.4.0 gave a factor of seven on one small mesh, and on the larger ones it turned "impossible" into seven seconds. The second one is free, and everybody gets it, also those with an old laptop.
 
-**The software disappears before the hardware does.** The PC works as well as it did in 2001. What is running out is the software that still agrees to run on it.
+**The software disappears before the hardware does.** The PC works as well as it did in 2001. What is running out is the software that still agrees to run on it. Here FEAScript has an advantage: it is plain JavaScript, so there is no 32-bit version of it that somebody has to build, and one day stops building. It needs only a JavaScript engine that is recent enough. As long as this PC has one, it can run FEAScript.
 
 ---
 
