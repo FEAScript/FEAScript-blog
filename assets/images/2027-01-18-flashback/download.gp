@@ -9,7 +9,8 @@ set xtics 0,20,120 nomirror out tc rgb ink
 set ytics nomirror scale 0 tc rgb ink
 set grid xtics lc rgb "#e6e2d6" lw 1 dt 1
 set xlabel "Seconds over a 56 kbit/s modem, at full speed" tc rgb ink
-set title "The download in 2001" tc rgb ink font "Roboto,19"
+set label 100 "The download in 2001" at screen 0.5,0.89 center tc rgb ink font "Roboto,19"
+set tmargin at screen 0.76; set lmargin at screen 0.345; set rmargin at screen 0.97
 unset key
 set style fill solid 1.0 noborder
 t(b) = b*8/56000.0

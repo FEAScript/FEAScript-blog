@@ -42,140 +42,143 @@
 <g fill="none" color="#FFFFFF" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(140, 138, 130)'  d='M357.00,285.13  '/>	<g transform="translate(346.50,290.01)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="end">
+	<path stroke='rgb(140, 138, 130)'  d='M275.99,281.91  '/>	<g transform="translate(265.49,286.79)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="end">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >Cavity, 4,225 nodes, sparse LU</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(140, 138, 130)'  d='M357.00,244.59  '/>	<g transform="translate(346.50,249.47)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="end">
+	<path stroke='rgb(140, 138, 130)'  d='M275.99,237.24  '/>	<g transform="translate(265.49,242.12)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="end">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >Cavity, 1,089 nodes, sparse LU</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(140, 138, 130)'  d='M357.00,204.05  '/>	<g transform="translate(346.50,208.93)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="end">
+	<path stroke='rgb(140, 138, 130)'  d='M275.99,192.57  '/>	<g transform="translate(265.49,197.45)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="end">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >Fin, 13,041 nodes, frontal</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(140, 138, 130)'  d='M357.00,163.51  '/>	<g transform="translate(346.50,168.39)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="end">
+	<path stroke='rgb(140, 138, 130)'  d='M275.99,147.91  '/>	<g transform="translate(265.49,152.79)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="end">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >Fin, 13,041 nodes, sparse LU</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(140, 138, 130)'  d='M357.00,122.97  '/>	<g transform="translate(346.50,127.85)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="end">
+	<path stroke='rgb(140, 138, 130)'  d='M275.99,103.24  '/>	<g transform="translate(265.49,108.12)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="end">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >Fin, 3,321 nodes, frontal</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(230, 226, 214)' stroke-dasharray='2,4' class="gridline"  d='M357.00,316.75 L357.00,73.51  '/></g>
+	<path stroke='rgb(230, 226, 214)' stroke-dasharray='2,4' class="gridline"  d='M275.99,316.75 L275.99,80.01  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(140, 138, 130)'  d='M357.00,316.75 L357.00,328.00  '/>	<g transform="translate(357.00,355.38)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="middle">
+	<path stroke='rgb(140, 138, 130)'  d='M275.99,316.75 L275.99,328.00  '/>	<g transform="translate(275.99,355.38)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="middle">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" > 1</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(230, 226, 214)' stroke-dasharray='2,4' class="gridline"  d='M486.56,316.75 L486.56,107.26 M486.56,84.76 L486.56,73.51  '/></g>
+	<path stroke='rgb(230, 226, 214)' stroke-dasharray='2,4' class="gridline"  d='M433.42,316.75 L433.42,80.01  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(140, 138, 130)'  d='M486.56,316.75 L486.56,328.00  '/>	<g transform="translate(486.56,355.38)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="middle">
+	<path stroke='rgb(140, 138, 130)'  d='M433.42,316.75 L433.42,328.00  '/>	<g transform="translate(433.42,355.38)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="middle">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" > 10</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(230, 226, 214)' stroke-dasharray='2,4' class="gridline"  d='M616.12,316.75 L616.12,107.26 M616.12,84.76 L616.12,73.51  '/></g>
+	<path stroke='rgb(230, 226, 214)' stroke-dasharray='2,4' class="gridline"  d='M590.84,316.75 L590.84,80.01  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(140, 138, 130)'  d='M616.12,316.75 L616.12,328.00  '/>	<g transform="translate(616.12,355.38)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="middle">
+	<path stroke='rgb(140, 138, 130)'  d='M590.84,316.75 L590.84,328.00  '/>	<g transform="translate(590.84,355.38)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="middle">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" > 100</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(230, 226, 214)' stroke-dasharray='2,4' class="gridline"  d='M745.68,316.75 L745.68,107.26 M745.68,84.76 L745.68,73.51  '/></g>
+	<path stroke='rgb(230, 226, 214)' stroke-dasharray='2,4' class="gridline"  d='M748.27,316.75 L748.27,80.01  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(140, 138, 130)'  d='M745.68,316.75 L745.68,328.00  '/>	<g transform="translate(745.68,355.38)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="middle">
+	<path stroke='rgb(140, 138, 130)'  d='M748.27,316.75 L748.27,328.00  '/>	<g transform="translate(748.27,355.38)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="middle">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" > 1000</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(140, 138, 130)'  d='M357.00,73.51 M357.00,316.75 L768.49,316.75 M768.49,73.51 M357.00,73.51  '/></g>
+	<path stroke='rgb(140, 138, 130)'  d='M275.99,80.01 M275.99,316.75 L775.99,316.75 M775.99,80.01 M275.99,80.01  '/>	<g transform="translate(400.00,34.19)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="19.00"  text-anchor="middle">
+		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >Node.js and Firefox on the Pentium 4</tspan></text>
+	</g>
+</g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 	<g id="gnuplot_plot_1" ><title>Node.js</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(514.99,100.89)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="end">
+	<g transform="translate(357.25,64.89)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="end">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >Node.js</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 	<g stroke='none' shape-rendering='crispEdges'>
-		<polygon fill = 'rgb(185, 180, 224)' points = '525.49,101.63 547.24,101.63 547.24,90.38 525.49,90.38 '/>
-		<polygon fill = 'rgb(185, 180, 224)' points = '357.00,128.64 427.27,128.64 427.27,117.28 357.00,117.28 '/>
-		<polygon fill = 'rgb(185, 180, 224)' points = '357.00,169.18 489.66,169.18 489.66,157.82 357.00,157.82 '/>
-		<polygon fill = 'rgb(185, 180, 224)' points = '357.00,209.72 470.46,209.72 470.46,198.36 357.00,198.36 '/>
-		<polygon fill = 'rgb(185, 180, 224)' points = '357.00,250.26 469.66,250.26 469.66,238.90 357.00,238.90 '/>
-		<polygon fill = 'rgb(185, 180, 224)' points = '357.00,290.80 569.99,290.80 569.99,279.44 357.00,279.44 '/>
+		<polygon fill = 'rgb(185, 180, 224)' points = '367.75,65.63 389.50,65.63 389.50,54.38 367.75,54.38 '/>
+		<polygon fill = 'rgb(185, 180, 224)' points = '275.99,109.49 361.38,109.49 361.38,96.97 275.99,96.97 '/>
+		<polygon fill = 'rgb(185, 180, 224)' points = '275.99,154.16 437.18,154.16 437.18,141.64 275.99,141.64 '/>
+		<polygon fill = 'rgb(185, 180, 224)' points = '275.99,198.83 413.86,198.83 413.86,186.31 275.99,186.31 '/>
+		<polygon fill = 'rgb(185, 180, 224)' points = '275.99,243.49 412.88,243.49 412.88,230.98 275.99,230.98 '/>
+		<polygon fill = 'rgb(185, 180, 224)' points = '275.99,288.16 534.80,288.16 534.80,275.65 275.99,275.65 '/>
 	</g>
 </g>
 	</g>
 	<g id="gnuplot_plot_2" ><title>Firefox ESR 140</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(715.24,100.89)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="end">
+	<g transform="translate(557.50,64.89)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="end">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >Firefox ESR 140</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 	<g stroke='none' shape-rendering='crispEdges'>
-		<polygon fill = 'rgb( 77,  65, 177)' points = '725.74,101.63 747.49,101.63 747.49,90.38 725.74,90.38 '/>
-		<polygon fill = 'rgb( 77,  65, 177)' points = '357.00,143.24 509.74,143.24 509.74,131.88 357.00,131.88 '/>
-		<polygon fill = 'rgb( 77,  65, 177)' points = '357.00,183.78 618.44,183.78 618.44,172.42 357.00,172.42 '/>
-		<polygon fill = 'rgb( 77,  65, 177)' points = '357.00,224.32 651.07,224.32 651.07,212.96 357.00,212.96 '/>
-		<polygon fill = 'rgb( 77,  65, 177)' points = '357.00,264.86 582.78,264.86 582.78,253.50 357.00,253.50 '/>
-		<polygon fill = 'rgb( 77,  65, 177)' points = '357.00,305.40 707.95,305.40 707.95,294.04 357.00,294.04 '/>
+		<polygon fill = 'rgb( 77,  65, 177)' points = '568.00,65.63 589.75,65.63 589.75,54.38 568.00,54.38 '/>
+		<polygon fill = 'rgb( 77,  65, 177)' points = '275.99,125.57 461.58,125.57 461.58,113.05 275.99,113.05 '/>
+		<polygon fill = 'rgb( 77,  65, 177)' points = '275.99,170.24 593.66,170.24 593.66,157.72 275.99,157.72 '/>
+		<polygon fill = 'rgb( 77,  65, 177)' points = '275.99,214.91 633.31,214.91 633.31,202.39 275.99,202.39 '/>
+		<polygon fill = 'rgb( 77,  65, 177)' points = '275.99,259.58 550.33,259.58 550.33,247.06 275.99,247.06 '/>
+		<polygon fill = 'rgb( 77,  65, 177)' points = '275.99,304.24 702.42,304.24 702.42,291.73 275.99,291.73 '/>
 	</g>
 </g>
 	</g>
 	<g id="gnuplot_plot_3"  fill="none"><title>gnuplot_plot_3</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(433.56,127.85)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
+	<g transform="translate(367.67,108.12)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >3.5 s</tspan></text>
 	</g>
-	<g transform="translate(495.95,168.39)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
+	<g transform="translate(443.47,152.79)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >10.6 s</tspan></text>
 	</g>
-	<g transform="translate(476.75,208.93)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
+	<g transform="translate(420.15,197.45)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >7.5 s</tspan></text>
 	</g>
-	<g transform="translate(475.95,249.47)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
+	<g transform="translate(419.17,242.12)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >7.4 s</tspan></text>
 	</g>
-	<g transform="translate(576.28,290.01)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
+	<g transform="translate(541.09,286.79)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >44.0 s</tspan></text>
 	</g>
 </g>
 	</g>
 	<g id="gnuplot_plot_4"  fill="none"><title>gnuplot_plot_4</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(516.03,142.44)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
+	<g transform="translate(467.87,124.20)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >15.1 s</tspan></text>
 	</g>
-	<g transform="translate(624.73,182.98)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
+	<g transform="translate(599.95,168.87)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >104.2 s</tspan></text>
 	</g>
-	<g transform="translate(657.36,223.52)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
+	<g transform="translate(639.60,213.53)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >186.1 s</tspan></text>
 	</g>
-	<g transform="translate(589.07,264.06)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
+	<g transform="translate(556.62,258.20)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >55.3 s</tspan></text>
 	</g>
-	<g transform="translate(714.24,304.60)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
+	<g transform="translate(708.71,302.87)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="start">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >511.3 s</tspan></text>
 	</g>
 </g>
@@ -187,16 +190,11 @@
 <g fill="none" color="black" stroke="black" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(140, 138, 130)'  d='M357.00,316.75 L768.49,316.75 M768.49,73.51 M357.00,73.51  '/>	<g transform="translate(562.74,389.13)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="middle">
+	<path stroke='rgb(140, 138, 130)'  d='M275.99,316.75 L775.99,316.75 M775.99,80.01 M275.99,80.01  '/>	<g transform="translate(525.99,389.13)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="15.00"  text-anchor="middle">
 		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >First solve (s), logarithmic scale</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-</g>
-<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(562.74,39.94)" stroke="none" fill="rgb(29,29,29)" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="19.00"  text-anchor="middle">
-		<text><tspan font-family="Roboto, Arial, Helvetica, sans-serif" >Node.js and Firefox on the Pentium 4</tspan></text>
-	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>

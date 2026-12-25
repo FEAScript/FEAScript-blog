@@ -5,14 +5,15 @@ if (exists("png")) { set terminal pngcairo size 800,400 font "Roboto,14" backgro
 ink = "#1d1d1d"; grey = "#8c8a82"
 set border 1 lc rgb grey
 
-set lmargin 34
-set xrange [0:56]; set yrange [-4.6:1.4]
+set lmargin at screen 0.345; set rmargin at screen 0.97
+set xrange [0:56]; set yrange [-4.6:0.7]
 set xtics 0,10,50 nomirror out tc rgb ink
 set ytics nomirror scale 0 tc rgb ink
 set grid xtics lc rgb "#e6e2d6" lw 1 dt 1
 set xlabel "Solve time (s), Node.js" tc rgb ink
-set title "The same Pentium 4, two releases" tc rgb ink font "Roboto,19"
-set key top right horizontal tc rgb ink samplen 1
+set label 100 "The same Pentium 4, two releases" at screen 0.5,0.93 center tc rgb ink font "Roboto,19"
+set tmargin at screen 0.80
+set key at screen 0.5,0.85 center horizontal tc rgb ink samplen 1
 set style fill solid 1.0 noborder
 z = 0
 plot "releases.dat" using (z):(-$0+0.18):(z):2:(-$0+0.04):(-$0+0.32):ytic(1) with boxxyerror fc rgb "#b9b4e0" title "FEAScript 0.3.1", \

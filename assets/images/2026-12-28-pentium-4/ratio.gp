@@ -5,14 +5,15 @@ if (exists("png")) { set terminal pngcairo size 800,430 font "Roboto,14" backgro
 ink = "#1d1d1d"; grey = "#8c8a82"
 set border 1 lc rgb grey
 set logscale x
-set xrange [200:120000]; set yrange [0:16]
+set xrange [200:120000]; set yrange [0:14.5]
 set xtics ("231" 231, "1,000" 1000, "10,000" 10000, "89,209" 89209) nomirror out tc rgb ink
 set ytics 0,2,14 nomirror scale 0 tc rgb ink
 set grid ytics lc rgb "#e6e2d6" lw 1 dt 1
 set xlabel "Nodes of the mesh" tc rgb ink
 set ylabel "Times slower than the N100" tc rgb ink
-set title "Pentium 4 (2001) against Intel N100 (2023)" tc rgb ink font "Roboto,19"
-set key top left horizontal tc rgb ink samplen 1
+set label 100 "Pentium 4 (2001) against Intel N100 (2023)" at screen 0.5,0.93 center tc rgb ink font "Roboto,19"
+set tmargin at screen 0.79; set lmargin at screen 0.09; set rmargin at screen 0.95
+set key at screen 0.5,0.84 center horizontal tc rgb ink samplen 1
 plot "ratio.dat" index 0 using 1:3 with points pt 7 ps 0.9 lc rgb "#4d41b1" title "Frontal", \
      "" index 1 using 1:3 with points pt 5 ps 0.8 lc rgb "#d9822b" title "Sparse LU", \
      "" index 2 using 1:3 with points pt 9 ps 1.0 lc rgb grey title "Jacobi"
