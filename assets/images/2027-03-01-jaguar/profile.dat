@@ -1,0 +1,6 @@
+# Where the 68000 is during the solve of 441 nodes: 133,715 samples, one per picture (%)
+"Arithmetic with doubles" 33.9
+"Finding variables and properties" 29.7
+"Interpreter loop" 17.2
+"Rest of the engine" 13.2
+"Memory and other" 6.0
