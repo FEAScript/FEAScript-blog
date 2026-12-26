@@ -1,0 +1,9 @@
+# Data of times.gp: time of one solution in ms, from retro/fortran/reports/amd-ryzen-5-9600x/0.4.3/results.txt of
+# FEAScript-benchmark. Fortran, full matrix: ORDER = COL, assembly plus solve. FEAScript: lite build, median of four rounds.
+# nodes  fortran_full  feascript  fortran_frontal
+25    0.0047  0.058  0.003
+121   0.2295  0.263  0.021
+289   2.81    0.757  0.069
+441   9.68    1.17   0.126
+961   96.8    3.19   0.430
+1681  512     7.19   1.10
