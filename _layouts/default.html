@@ -416,6 +416,14 @@
       overflow-x: auto;
       overflow-y: hidden;
     }
+
+    /* Phones: a wide table scrolls sideways on its own instead of widening the page */
+    @media (max-width: 600px) {
+      .post-content table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
   </style>
 </head>
 

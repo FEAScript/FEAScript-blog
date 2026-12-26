@@ -136,9 +136,11 @@ The most interesting result is not between two computers. It is between two vers
 
 ![Bar chart of solve times on the Pentium 4 with FEAScript 0.3.1 and 0.4.0: fin 80×40 frontal 10.9 s and 3.5 s, quadratic fin 20×10 frontal 12.9 s and 1.8 s, fin 320×160 sparse LU 48.0 s and 41.0 s, cavity 16×16 15.4 s and 7.4 s, cavity 24×24 39.5 s and 12.6 s](/assets/images/2026-12-28-pentium-4/releases.svg)
 
-_Solve time in Node.js for cases that both releases can solve._
+_Solve time in Node.js for five of the cases that both releases can solve._
 
-These are the cases that both can solve. Then there are the ones that only the newer one can:
+We picked these five because they show what changed. The frontal solver is faster in every case that both can solve, from 2.6 to 14 times. The sparse LU solver gains the most on the cavity and on the larger Gmsh meshes, and on most small fin meshes it takes the same time as before. The Jacobi solver did not gain anything: in most cases it is about 15% slower.
+
+Then there are the cases that only the newer one can solve. Here are three of them:
 
 | Case | 0.3.1 | 0.4.0 |
 |---|---:|---:|
@@ -180,7 +182,7 @@ Let us forget the comparisons for a moment, and look at it as an engineer would.
 
 _The frontal solver of FEAScript 0.4.0. The error is the root mean square over the nodes, against the exact solution. The temperatures go up to 200 °C._
 
-After three seconds, the error is a few thousandths of a degree. No thermometer in the workshop would see it. For a problem like this one, the PC of 2001 is not too slow. It is fast enough, and everything after that is only for the benchmark.
+After three seconds, the typical error is a few thousandths of a degree. No thermometer in the workshop would see it. (At the worst node it is 0.2 °C, still small next to 200 °C.) For a problem like this one, the PC of 2001 is not too slow. It is fast enough, and everything after that is only for the benchmark.
 
 This is worth remembering with a modern computer too. The size of the mesh should come from the question, not from the memory that happens to be free.
 
@@ -194,9 +196,9 @@ FEAScript lives in the browser, so we had to try. We ran 23 of the cases in Fire
 
 _The first solve in a fresh process. The scale is logarithmic: each step is ten times longer._
 
-- **The start:** a fresh Firefox needs about 50 s before it does anything.
+- **The start:** a fresh Firefox needs more than 50 s before it does anything.
 - **The solves:** 17 of the 23 cases finished, 3 to 25 times slower than in Node.js on the same PC. The six largest did not finish in 10 minutes.
-- **The answers:** still right. On the Gmsh meshes and the cavity they are the same bits as in Node.js, and on the structured meshes they agree to about 10⁻¹³.
+- **The answers:** still right. In 16 of the 17 cases they are the same bits as in Node.js, and in the last one the largest difference is about 10⁻¹³ °C.
 
 Why so slow? I do not know. It is not simply Firefox, because on the N100 the same cases take between 0.6 and 3.6 times the time of Node.js. Something in a modern browser does not get along with this processor, or with this little memory, and we did not measure which one. If you know how Firefox works on 32-bit PCs, tell me.
 
@@ -208,7 +210,7 @@ Why so slow? I do not know. It is not simply Firefox, because on the N100 the sa
 
 **An old PC is a good test.** On a fast computer, wasted memory is only a slower run. On a small one, it is an error message. The frontal solver of 0.3.1 gave the right answers on our modern PCs, and here it could not finish a mesh of 13,041 nodes.
 
-**The algorithm beats the hardware.** Going from the Pentium 4 to the N100 gives about a factor of ten. Going from 0.3.1 to 0.4.0 gave a factor of seven on one small mesh, and on the larger ones it turned "impossible" into seven seconds. The second one is free, and everybody gets it, also those with an old laptop.
+**The algorithm beats the hardware.** Going from the Pentium 4 to the N100 gives about a factor of ten. Going from 0.3.1 to 0.4.0 made the frontal solver up to 14 times faster on small meshes, and on a larger one it turned "out of memory" into seven seconds. The second one is free, and everybody gets it, also those with an old laptop.
 
 **The software disappears before the hardware does.** The PC works as well as it did in 2001. What is running out is the software that still agrees to run on it. Here FEAScript has an advantage: it is plain JavaScript, so there is no 32-bit version of it that somebody has to build, and one day stops building. It needs only a JavaScript engine that is recent enough. As long as this PC has one, it can run FEAScript. And how recent is "recent enough"? Maybe less than you think. Keep this question for the end.
 
