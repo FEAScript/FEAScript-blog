@@ -110,7 +110,7 @@ At the highest point, the 441 nodes used 1,883 of the 1,912 KB. That is 29 KB to
 
 ## The Results
 
-![The screen of the emulated Jaguar: FEAScript loads in 22 seconds, solves 441 nodes in 2224.3 seconds with a largest error of 2.1E-14, and shows the plate as horizontal bands from blue to red](/assets/images/2027-03-01-jaguar/screen-441.png)
+![The screen of the emulated Jaguar: FEAScript loads in 22 seconds, solves 441 nodes in 2223.7 seconds with a largest error of 2.1E-14, and shows the plate as horizontal bands from blue to red](/assets/images/2027-03-01-jaguar/screen-441.png)
 
 _The picture that the console sends to the TV, in the emulator. The colors are the temperatures of the plate._
 
@@ -217,7 +217,7 @@ Atari was right, in the end. The Jaguar can do the math. You only have to give i
 ## Resources
 
 Want to see how it works, or build the cartridge?
-The code and the results are in the [FEAScript-retro repository](https://github.com/FEAScript/FEAScript-retro/tree/main/jaguar).
+The code and the results are in the [FEAScript-retro repository](https://github.com/FEAScript/FEAScript-retro/tree/main/consoles/jaguar).
 
 Want to try FEAScript on something faster?
 Visit the [tutorials](https://feascript.com/) and run a model in your browser.
