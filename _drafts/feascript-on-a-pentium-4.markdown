@@ -79,7 +79,7 @@ We took every case that 0.4.0 solved in Node.js, solved it again on a 64-bit PC,
 
 ### Is that a surprise?
 
-For many programs of that time, it would have been. These processors also have an older math unit, the x87. It takes its name from the 8087, the separate math chip that you could buy for the first x86 PCs. It can calculate with 80 bits, but the result is stored with 64. So a number can be rounded twice, and this can change it. For example, 2.46 rounds to 2. But if you round it first to 2.5 and then again, you get 3. In the x87 the same thing happens, only in the last bit. D. Monniaux wrote a whole paper on surprises like this one, where the same program gives different results with another compiler, another option or another processor [^14].
+For many programs of that time, it would have been. These processors also have an older math unit, the x87. It takes its name from the 8087, the separate math chip that you could buy for the first x86 PCs. The Pentium 4 has both the x87 and SSE2, and each program chooses which one to use. The x87 can calculate with 80 bits, but the result is stored with 64. So a number can be rounded twice, and this can change it. For example, 2.46 rounds to 2. But if you round it first to 2.5 and then again, you get 3. In the x87 the same thing happens, only in the last bit. D. Monniaux wrote a whole paper on surprises like this one, where the same program gives different results with another compiler, another option or another processor [^14].
 
 Two things save us here:
 
