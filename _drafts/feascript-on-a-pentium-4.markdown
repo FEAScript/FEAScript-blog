@@ -27,9 +27,9 @@ Our machine is called maeon. It is a desktop built around parts from 2001, the f
 
 The processor is not the weak point. The memory is. STREAM, the standard test for memory bandwidth [^2], gives about 620 MB/s. At that speed, the processor needs more than a second and a half just to read its own 1 GB once.
 
-This is an old problem with a good name. In 1995, W. Wulf and S. McKee warned that processors were improving much faster than memory, and that one day programs would mostly wait for it. They called it "hitting the memory wall" [^3]. A finite element solver, which moves a lot of numbers and does little with each one, is a good way to hit it.
+Even for 2001, this was a slow combination. The Pentium 4 was designed for a bus of 3.2 GB/s and expensive RDRAM memory [^1], but our PC has the cheaper 845 chipset with ordinary PC133 SDRAM. In 2001, Tom's Hardware measured 659 MB/s with this pair, and 1,588 MB/s with RDRAM [^20].
 
-Does it still hold today? Yes. In the last 20 years, the peak speed of server hardware grew 3 times every two years, and the memory bandwidth only 1.6 times [^20]. Even the biggest computers feel it. LineShine, the fastest supercomputer of November 2026, reaches 2,198 petaflops in the usual test, with a dense matrix. In HPCG, a test that solves a sparse system and is closer to what a finite element code does, it reaches 22 [^21]. That is 1%. Caches and faster memory have moved the wall, but it is still there.
+This is an old problem with a good name. In 1995, W. Wulf and S. McKee warned that processors were improving much faster than memory, and that one day programs would mostly wait for it. They called it "hitting the memory wall" [^3]. A finite element solver, which moves a lot of numbers and does little with each one, is a good way to hit it.
 
 ---
 
@@ -277,8 +277,6 @@ Give a star on [GitHub](https://github.com/FEAScript/FEAScript-core).
 
 [^19]: FEAScript. "Changelog", version 0.4.0, 13 November 2026. [https://github.com/FEAScript/FEAScript-core/blob/main/CHANGELOG.md](https://github.com/FEAScript/FEAScript-core/blob/main/CHANGELOG.md).
 
-[^20]: A. Gholami et al. "AI and Memory Wall." IEEE Micro 44(3), 33–39, 2024. [https://arxiv.org/abs/2403.14123](https://arxiv.org/abs/2403.14123).
-
-[^21]: TOP500. "HPCG – November 2026." [https://top500.org/lists/hpcg/2026/11/](https://top500.org/lists/hpcg/2026/11/). About the test: [https://www.hpcg-benchmark.org/](https://www.hpcg-benchmark.org/).
-
 [^22]: N. Chamakos. "JavaScript for Scientific Computations: Oxymoron or a Real Possibility?" FEAScript blog, 4 April 2025. [https://blog.feascript.com/opinion/2025/04/04/javascript-for-scientific-computations.html](/opinion/2025/04/04/javascript-for-scientific-computations.html).
+
+[^20]: P. Schmid. "Intel Goes DDR - Do We Really Care?" Tom's Hardware, 17 December 2001. [https://www.tomshardware.com/reviews/intel-ddr,403-9.html](https://www.tomshardware.com/reviews/intel-ddr,403-9.html). They used SiSoft Sandra 2001 and we used STREAM, so the two numbers are not exactly the same test.
