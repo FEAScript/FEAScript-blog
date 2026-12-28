@@ -88,7 +88,7 @@ Two things save us here:
 
 So "32-bit" is a bit misleading. It is the size of the memory addresses, not of the numbers. The numbers were 64-bit all along.
 
-The standard does leave some freedom, for example in functions such as `Math.sin` [^15]. A model that uses them could differ in the last digits between two engines. In Node.js, it did not happen in any case we ran.
+The rules of the language have one exception. For functions such as `Math.sin`, the standard does not say exactly how to calculate them [^15], so two engines can give different last digits. Our cases do not need these functions, and both PCs ran the same engine, V8.
 
 ---
 
