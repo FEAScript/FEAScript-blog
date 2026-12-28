@@ -152,9 +152,7 @@ Then there are the cases that only the newer one can solve. Here are three of th
 
 The first row has a nice story behind it. The frontal method was published by Bruce Irons in 1970 [^18], for computers with very little memory. The idea is to never build the whole matrix. You add the elements one by one, and as soon as a node will get no more contributions, you eliminate it and forget it. What stays in memory is only the "front", the narrow line between the part that is finished and the part that has not started.
 
-Our solver in 0.3.1 did the elimination, but it set aside space for a front as wide as the whole problem. For 13,041 nodes, this is a table of 13,041 by 13,041 numbers, or 1.36 GB. The PC has 1 GB in total, and a 32-bit Node.js gives up at about 700 MB. It never had a chance.
-
-Irons knew this problem well. In his paper, he writes that "the size of the problem has often been severely limited by the storage available" for the working area that holds the front [^18]. He was writing about the computers of 1970, but it is a good description of our PC too.
+Our solver in 0.3.1 did the elimination, but it set aside space for a front as wide as the whole problem. (Sorry about that! I only realized it later, and fixed it in 0.4.0.) For 13,041 nodes, this is a table of 13,041 by 13,041 numbers, or 1.36 GB. The PC has 1 GB in total, and a 32-bit Node.js gives up at about 700 MB. It never had a chance.
 
 In 0.4.0, the solver first checks how wide the front will really be [^19]. For this mesh, the answer is 83. A table of 83 by 83 numbers takes 55 KB.
 
