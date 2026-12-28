@@ -79,16 +79,16 @@ We took every case that 0.4.0 solved in Node.js, solved it again on a 64-bit PC,
 
 ### Is that a surprise?
 
-For many programs of that time, it would have been. These processors also have an older math unit, the x87. It takes its name from the 8087, the separate math chip that you could buy for the first x86 PCs. The Pentium 4 has both the x87 and SSE2, and each program chooses which one to use. The x87 can calculate with 80 bits, but the result is stored with 64. So a number can be rounded twice, and this can change it. For example, 2.46 rounds to 2. But if you round it first to 2.5 and then again, you get 3. In the x87 the same thing happens, only in the last bit. D. Monniaux wrote a whole paper on surprises like this one, where the same program gives different results with another compiler, another option or another processor [^14].
+It would have been, for many programs of that time. Their answers were not wrong, but the last digits could change from one computer or compiler to another. These processors also have an older math unit, the x87. It takes its name from the 8087, the separate math chip that you could buy for the first x86 PCs. The Pentium 4 has both the x87 and SSE2, and each program chooses which one to use. The x87 can calculate with 80 bits, but the result is stored with 64. So a number can be rounded twice, and this can change it. For example, 2.46 rounds to 2. But if you round it first to 2.5 and then again, you get 3. In the x87 the same thing happens, only in the last bit. D. Monniaux wrote a whole paper on surprises like this one, where the same program gives different results with another compiler, another option or another processor [^14].
 
 Two things save us here:
 
-- **The language.** The JavaScript standard says that every number is a 64-bit double, and that the basic operations follow the IEEE 754 rules [^15].
+- **The language.** The JavaScript standard (ECMA-262) says that every number is a 64-bit double, and that the basic operations follow the IEEE 754 rules [^15].
 - **The processor.** SSE2 works directly with 64-bit doubles, so there is no second rounding [^14]. This is the same SSE2 that V8 asks for.
 
 So "32-bit" is a bit misleading. It is the size of the memory addresses, not of the numbers. The numbers were 64-bit all along.
 
-The rules of the language have one exception. For functions such as `Math.sin`, the standard does not say exactly how to calculate them [^15], so two engines can give different last digits. Our cases do not need these functions, and both PCs ran the same engine, V8.
+The rules of JavaScript have one exception. For functions such as `Math.sin`, the standard does not say exactly how to calculate them [^15], so two engines can give different last digits. Our cases do not need these functions, and both PCs ran the same engine, V8.
 
 ---
 
