@@ -182,13 +182,13 @@ _The frontal solver of FEAScript 0.4.0. The error is the root mean square over t
 
 After three seconds, the typical error is a few thousandths of a degree. No thermometer in the workshop would see it. (At the worst node it is 0.2 °C, still small next to 200 °C.) For a problem like this one, the PC of 2001 is not too slow. It is fast enough, and everything after that is only for the benchmark.
 
-This is worth remembering with a modern computer too. The size of the mesh should come from the question, not from the memory that happens to be free.
+This is worth remembering with a modern computer too. Choose the mesh by the accuracy you need, not by how much memory you have.
 
 ---
 
 ## And in the Browser?
 
-FEAScript lives in the browser, so we had to try. We ran 23 of the cases in Firefox, and here the old machine shows its age.
+FEAScript also lives in the browser, so we had to try. We ran 23 of the cases in Firefox, and here the old machine shows its age.
 
 ![Bar chart of the first solve on the Pentium 4 in Node.js and in Firefox ESR 140: fin with 3,321 nodes 3.5 s and 15.1 s, fin with 13,041 nodes and sparse LU 10.6 s and 104.2 s, the same with the frontal solver 7.5 s and 186.1 s, cavity with 1,089 nodes 7.4 s and 55.3 s, cavity with 4,225 nodes 44.0 s and 511.3 s](/assets/images/2026-12-28-pentium-4/firefox.svg)
 
@@ -204,7 +204,7 @@ Why so slow? I do not know. It is not simply Firefox, because on the N100 the sa
 
 ## So What Did We Learn?
 
-**Portable really means portable.** The same file from npm runs on a processor from 2001 and on a new one, and gives the same bits. Most of the credit goes to the language.
+**Portable really means portable.** The same file from npm runs on a processor from 2001 and on a new one, and gives the same bits. Most of the credit, however, goes to the language.
 
 **An old PC is a good test.** On a fast computer, wasted memory is only a slower run. On a small one, it is an error message. The frontal solver of 0.3.1 gave the right answers on our modern PCs, and here it could not finish a mesh of 13,041 nodes.
 
