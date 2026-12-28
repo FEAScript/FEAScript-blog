@@ -79,7 +79,7 @@ We took every case that 0.4.0 solved in Node.js, solved it again on a 64-bit PC,
 
 ### Is that a surprise?
 
-It would have been one for many programs of that time. The older floating-point unit of these processors, the x87, can keep 80 bits for a number while it works, and rounds it to 64 when it stores it. The number is then rounded twice, and the last bit can change. D. Monniaux wrote a whole paper on surprises like this one, where the same program gives different results with another compiler, another option or another processor [^14].
+For many programs of that time, it would have been. These processors also have an older math unit, the x87. It takes its name from the 8087, the separate math chip that you could buy for the first x86 PCs. It can calculate with 80 bits, but the result is stored with 64. So a number can be rounded twice, and this can change it. For example, 2.46 rounds to 2. But if you round it first to 2.5 and then again, you get 3. In the x87 the same thing happens, only in the last bit. D. Monniaux wrote a whole paper on surprises like this one, where the same program gives different results with another compiler, another option or another processor [^14].
 
 Two things save us here:
 
@@ -208,7 +208,7 @@ Why so slow? I do not know. It is not simply Firefox, because on the N100 the sa
 
 **An old PC is a good test.** On a fast computer, wasted memory is only a slower run. On a small one, it is an error message. The frontal solver of 0.3.1 gave the right answers on our modern PCs, and here it could not finish a mesh of 13,041 nodes.
 
-**The algorithm beats the hardware.** Going from the Pentium 4 to the N100 gives about a factor of ten. Going from 0.3.1 to 0.4.0 made the frontal solver up to 14 times faster on small meshes, and on a larger one it turned "out of memory" into seven seconds. The second one is free, and everybody gets it, also those with an old laptop.
+**Sometimes the algorithm beats the hardware.** Going from the Pentium 4 to the N100 gives about a factor of ten. Going from 0.3.1 to 0.4.0 made the frontal solver up to 14 times faster on small meshes, and on a larger one it turned "out of memory" into seven seconds. The second one is free, and everybody gets it, also those with an old laptop.
 
 **The software disappears before the hardware does.** The PC works as well as it did in 2001. What is running out is the software that still agrees to run on it. Here FEAScript has an advantage: it is plain JavaScript, so there is no 32-bit version of it that somebody has to build, and one day stops building. It needs only a JavaScript engine that is recent enough. As long as this PC has one, it can run FEAScript. And how recent is "recent enough"? Maybe less than you think. Keep this question for the end.
 
@@ -216,7 +216,7 @@ Why so slow? I do not know. It is not simply Firefox, because on the N100 the sa
 
 ## Conclusions
 
-FEAScript 0.4.0 runs on a 32-bit Pentium 4 from 2001, gives exactly the same answers as on a modern PC, and solves a problem of 50,000 nodes in under a minute. This is not a reason to buy one. It is a good sign that the code makes no hidden assumptions about the computer, and a reminder that the best improvements are the ones that also help the slowest machine.
+FEAScript 0.4.0 runs on a 32-bit Pentium 4 from 2001, gives exactly the same answers as on a modern PC, and solves a problem of 50,000 nodes in under a minute. This is not a reason to buy one (unless you also want to play Tomb Raider Chronicles on a real Windows 98, with no emulation). It is a good sign that the code makes no hidden assumptions about the computer, and a reminder that the best improvements are the ones that also help the slowest machine.
 
 When 0.5.0 is out, we will run it on the same PC. And there is one more thing to try. The hardware here was old, but the software was not. What if the software goes back too? That is the next post.
 
