@@ -106,11 +106,13 @@ Now the times. These are some of the larger cases with FEAScript 0.4.0 in Node.j
 
 And this is every case that both computers solved:
 
-![Scatter chart of how many times slower the Pentium 4 is than the Intel N100, for meshes from 231 to 89,209 nodes: most cases are between 6 and 13 times slower, with no strong change as the mesh grows](/assets/images/2026-12-28-pentium-4/ratio.svg)
+![Scatter chart of how many times slower the Pentium 4 is than the Intel N100, for meshes from 231 to 89,209 nodes: most cases are between 6 and 13 times slower, with no change for sparse LU as the mesh grows, and a small rise for the frontal solver](/assets/images/2026-12-28-pentium-4/ratio.svg)
 
 _Solve time on the Pentium 4 divided by the time on the N100, one point for each case and solver. FEAScript 0.4.0 in Node.js, on one core._
 
 For the solves that take more than 2 s, the Pentium 4 is 6 to 13 times slower. Is this a lot? I expected more. The N100 runs at up to 3.4 GHz [^16], so the clock alone explains a factor of about 1.8. The rest, a factor of 3 to 7, is what 22 years of better cores, caches and memory give to a single thread of JavaScript. To be fair to the Pentium 4, the N100 is built to save power, not to win races. To be fair to the N100, it has three more cores that we did not use.
+
+The size of the mesh makes no difference for the sparse LU solver: the Pentium 4 is about 9 times slower on small and on large meshes. For the frontal solver, it goes from about 8 times below 10,000 nodes to about 11 above.
 
 (A small note: the N100 ran Node.js 18, and the Pentium 4 ran Node.js 20. The comparison is good for a feeling, not for the second digit.)
 
