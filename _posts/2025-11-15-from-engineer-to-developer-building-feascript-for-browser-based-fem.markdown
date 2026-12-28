@@ -19,9 +19,7 @@ _This is a submission for the [2025 Hacktoberfest Writing Challenge](https://dev
 
 Engineers hate installing software. As a chemical engineer myself, I’ve learned to focus on the practical side of things—how to provide solutions and overcome obstacles. Sure, issues like dependencies, version incompatibilities, or retrieving licenses for proprietary software can be seen as obstacles we should use our skills to overcome. But that’s not usually the main problem. What we really need is to reach our target with as few distractions as possible.
 
-In many cases in my work, I’ve faced challenges such as this:
-
-I wanted to develop a web application for a customer that would solve a system of equations using Finite Element Method, or FEM, (the method I know best). But I wanted to deliver it dependency-free. I didn’t want to tell the customer, “_Hey, here’s the web app, but you’ll need to install this and that._” These people don’t have time for that. I wanted it to be easy for them and I wanted it to be free (or as low-cost as possible).
+I often faced the same challenge: I wanted to build a web application that solves a system of equations using the Finite Element Method, or FEM (the method I know best). But I wanted to deliver it dependency-free. I didn’t want to tell people, “_Hey, here’s the web app, but you’ll need to install this and that._” They don’t have time for that. I wanted it to be easy for them and free (or as low-cost as possible).
 
 So, what was the solution? Have you heard the phrase, “_If you want peace, prepare for war_”? That’s exactly what I did. To avoid dependencies and incompatibilities, I dove deep into programming to build my own library.
 
