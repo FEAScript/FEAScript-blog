@@ -1,16 +1,16 @@
 ---
 layout: post
 title: "FEAScript on a Pentium 4 from 2001"
-date: 2026-12-28
+date: 2027-01-05
 categories: [Benchmarks]
 tags: [FEAScript, FEM, JavaScript, Node.js, Benchmarks, Retro]
 ---
 
-How old can a computer be and still run a finite element solver written in JavaScript?
+What is the oldest computer that can still run FEAScript in Node.js? If this is your first time here, FEAScript is a finite element simulation library written in JavaScript.
 
-We had a way to find out: a desktop with a Pentium 4, one core and 1 GB of memory. When its processor came out, in August 2001, FEAScript was 22 years away. So we installed a current Linux on it, downloaded FEAScript from npm like everybody else, and ran our benchmarks.
+Our best candidate was a desktop with a Pentium 4, one core and 1 GB of memory. When its processor came out, in August 2001, FEAScript was 22 years away (and I was playing Tomb Raider Chronicles, without a clue what finite elements were!). So we installed a current Linux on it, downloaded FEAScript from npm like everybody else, and ran our benchmarks.
 
-A fair warning first. Nobody should run simulations on this computer today, and its times tell you nothing about how fast FEAScript is on the laptop you are reading this on. We did it because we wanted to know how far back FEAScript works, and because it was fun. But an old computer is also an honest one: it shows you things that a fast one hides.
+A fair warning first. Nobody should run simulations on this computer today, and its times tell you nothing about how fast FEAScript is on the laptop you are reading this on. We did it because we wanted to know how far back FEAScript works in Node.js, and because it was fun. But an old computer is also an honest one: it shows you things that a fast one hides.
 
 ---
 
@@ -35,19 +35,19 @@ Does it still hold today? Yes. In the last 20 years, the peak speed of server ha
 
 ## The Oldest PC That Can
 
-Why a Pentium 4, and not something even older? Because for today's Node.js, this is where the road ends.
+So why a Pentium 4, and not something even older? Because for a normal build of today's Node.js, the first Pentium 4s are the oldest Intel processors that work.
 
 Node.js runs JavaScript with V8, the engine of Chrome. In 2014, V8 dropped the Intel processors without SSE2 [^4], a set of instructions for double precision numbers. The first processor with SSE2 was the Pentium 4 [^5]. So a Pentium III, only a little older, cannot run a normal build of today's Node.js. Ours can, just.
 
-And the road is getting shorter from the other side too. While we were looking for software for this PC, we kept finding doors that had just closed:
+And time is running out for these too. While we were looking for software for this PC, we kept finding doors that had just closed:
 
-| When | What ended for 32-bit PCs with Linux |
-|---|---|
-| 2016 | Chrome [^6] |
-| 2018 | The official builds of Node.js, from version 10 [^7] |
-| 2025 | The Debian installer and kernel, from Debian 13 [^8] |
+| When | What ended for 32-bit PCs with Linux                                           |
+| ---- | ------------------------------------------------------------------------------ |
+| 2016 | Chrome [^6]                                                                    |
+| 2018 | The official builds of Node.js, from version 10 [^7]                           |
+| 2025 | The Debian installer and kernel, from Debian 13 [^8]                           |
 | 2025 | Firefox, after version 144. Only the long-term version, ESR 140, was left [^9] |
-| 2026 | The unofficial builds of Node.js. Version 20 was the last one [^10] |
+| 2026 | The unofficial builds of Node.js. Version 20 was the last one [^10]            |
 
 So what is still open? antiX, a small distribution, is based on Debian 13, but it brings its own kernel and still offers a 32-bit version [^11]. And the unofficial builds of Node.js 20 are still there to download [^10].
 
@@ -65,7 +65,7 @@ We used the same three benchmarks that we run on every release [^13]. Usually we
 - **2D fin, Gmsh meshes:** the same fin on triangles and quadrilaterals from Gmsh, up to 89,209 nodes
 - **Lid-driven cavity:** Stokes flow with Taylor–Hood elements, up to 9,409 nodes
 
-We took versions 0.3.1 and 0.4.0 from npm, and ran each case in a fresh process. The times are the median of five runs, or a single run when a solve takes more than about 20 s. We stopped a run if it pushed more than 150 MB into swap, or if it took more than 10 minutes.
+We took versions 0.3.1 and 0.4.0 from npm, and ran each case in a fresh process. (0.4.0 is not the latest release: 0.4.3 came out on 2 December.) The times are the median of five runs, or a single run when a solve takes more than about 20 s. We stopped a run if it pushed more than 150 MB into swap, or if it took more than 10 minutes.
 
 The whole thing took a bit more than six hours.
 
@@ -88,7 +88,7 @@ Two things save us here:
 
 So "32-bit" is a bit misleading. It is the size of the memory addresses, not of the numbers. The numbers were 64-bit all along.
 
-The standard does leave some freedom, for example in functions such as `Math.sin` [^15]. A model that uses them could differ in the last digits between two engines. For everything we ran here, it did not happen.
+The standard does leave some freedom, for example in functions such as `Math.sin` [^15]. A model that uses them could differ in the last digits between two engines. In Node.js, it did not happen in any case we ran.
 
 ---
 
@@ -96,13 +96,13 @@ The standard does leave some freedom, for example in functions such as `Math.sin
 
 Now the times. These are some of the larger cases with FEAScript 0.4.0 in Node.js, next to an Intel N100, a low-power processor from 2023:
 
-| Case | Nodes | Pentium 4 (s) | Intel N100 (s) | Peak memory on the Pentium 4 (MB) |
-|---|---:|---:|---:|---:|
-| Fin, linear 160×80, frontal | 13,041 | 7.5 | 1.1 | 71 |
-| Fin, linear 320×160, sparse LU | 51,681 | 41.0 | 4.7 | 165 |
-| Fin, Gmsh triangles h = 0.025, quadratic, sparse LU | 59,885 | 92.8 | 8.9 | 210 |
-| Fin, Gmsh quadrilaterals h = 0.05, quadratic, sparse LU | 89,209 | 70.8 | 7.2 | 246 |
-| Cavity 48×48, sparse LU | 9,409 | 72.3 | 8.7 | 197 |
+| Case                                                    |  Nodes | Pentium 4 (s) | Intel N100 (s) | Peak memory on the Pentium 4 (MB) |
+| ------------------------------------------------------- | -----: | ------------: | -------------: | --------------------------------: |
+| Fin, linear 160×80, frontal                             | 13,041 |           7.5 |            1.1 |                                71 |
+| Fin, linear 320×160, sparse LU                          | 51,681 |          41.0 |            4.7 |                               165 |
+| Fin, Gmsh triangles h = 0.025, quadratic, sparse LU     | 59,885 |          92.8 |            8.9 |                               210 |
+| Fin, Gmsh quadrilaterals h = 0.05, quadratic, sparse LU | 89,209 |          70.8 |            7.2 |                               246 |
+| Cavity 48×48, sparse LU                                 |  9,409 |          72.3 |            8.7 |                               197 |
 
 And this is every case that both computers solved:
 
@@ -118,11 +118,11 @@ For the solves that take more than 2 s, the Pentium 4 is 6 to 13 times slower. I
 
 One effect is much easier to see on a slow computer. A JavaScript engine does not start at full speed. It begins by running the code step by step, and it compiles to fast machine code only the parts that are used a lot [^17]. For a small mesh, the solve is over before this pays off:
 
-| Case | Nodes | First solve (s) | Repeated solve (s) |
-|---|---:|---:|---:|
-| Fin, linear 20×10, sparse LU | 231 | 1.42 | 0.39 |
-| Fin, quadratic Gmsh triangles h = 0.2, frontal | 1,033 | 2.20 | 0.17 |
-| Fin, linear 160×80, sparse LU | 13,041 | 10.6 | 10.8 |
+| Case                                           |  Nodes | First solve (s) | Repeated solve (s) |
+| ---------------------------------------------- | -----: | --------------: | -----------------: |
+| Fin, linear 20×10, sparse LU                   |    231 |            1.42 |               0.39 |
+| Fin, quadratic Gmsh triangles h = 0.2, frontal |  1,033 |            2.20 |               0.17 |
+| Fin, linear 160×80, sparse LU                  | 13,041 |            10.6 |               10.8 |
 
 With 1,033 nodes, the second solve is 13 times faster than the first. With 13,041 nodes, there is no difference. On a modern PC the same thing happens, but it lasts a fraction of a second, so nobody notices.
 
@@ -142,11 +142,11 @@ We picked these five because they show what changed. The frontal solver is faste
 
 Then there are the cases that only the newer one can solve. Here are three of them:
 
-| Case | 0.3.1 | 0.4.0 |
-|---|---:|---:|
-| Fin, linear 160×80, frontal | out of memory | 7.5 s |
-| Fin, linear 320×160, frontal | not run | 69.6 s (193 MB) |
-| Cavity 32×32, sparse LU | over 10 minutes | 44.0 s |
+| Case                         |           0.3.1 |           0.4.0 |
+| ---------------------------- | --------------: | --------------: |
+| Fin, linear 160×80, frontal  |   out of memory |           7.5 s |
+| Fin, linear 320×160, frontal |         not run | 69.6 s (193 MB) |
+| Cavity 32×32, sparse LU      | over 10 minutes |          44.0 s |
 
 ### The front that was too wide
 
@@ -172,13 +172,13 @@ There is still a limit. The next cavity mesh, 64×64, ran out of memory with 0.4
 
 Let us forget the comparisons for a moment, and look at it as an engineer would. The fin has an exact solution, so we can ask how much accuracy the waiting buys:
 
-| Mesh | Nodes | Solve (s) | Typical error (°C) |
-|---|---:|---:|---:|
-| Quadratic 10×5 | 231 | 0.3 | 0.07 |
-| Quadratic 20×10 | 861 | 1.8 | 0.02 |
-| Quadratic 40×20 | 3,321 | 2.9 | 0.004 |
-| Quadratic 80×40 | 13,041 | 7.1 | 0.001 |
-| Quadratic 160×80 | 51,681 | 51.7 | 0.0003 |
+| Mesh             |  Nodes | Solve (s) | Typical error (°C) |
+| ---------------- | -----: | --------: | -----------------: |
+| Quadratic 10×5   |    231 |       0.3 |               0.07 |
+| Quadratic 20×10  |    861 |       1.8 |               0.02 |
+| Quadratic 40×20  |  3,321 |       2.9 |              0.004 |
+| Quadratic 80×40  | 13,041 |       7.1 |              0.001 |
+| Quadratic 160×80 | 51,681 |      51.7 |             0.0003 |
 
 _The frontal solver of FEAScript 0.4.0. The error is the root mean square over the nodes, against the exact solution. The temperatures go up to 200 °C._
 
@@ -240,24 +240,45 @@ Give a star on [GitHub](https://github.com/FEAScript/FEAScript-core).
 ## References
 
 [^1]: Intel. "Intel Pentium 4 processor at 2 GHz." Press release, 27 August 2001. The price is per processor, in orders of 1,000. [Copy in the Wayback Machine](https://web.archive.org/web/20250708151503/https://www.intel.com/pressroom/archive/releases/2001/20010827comp.htm).
+
 [^2]: J. D. McCalpin. "STREAM: Sustainable Memory Bandwidth in High Performance Computers." University of Virginia. [https://www.cs.virginia.edu/stream/](https://www.cs.virginia.edu/stream/).
+
 [^3]: W. A. Wulf and S. A. McKee. "Hitting the memory wall: implications of the obvious." ACM SIGARCH Computer Architecture News 23(1), 20–24, 1995. [https://doi.org/10.1145/216585.216588](https://doi.org/10.1145/216585.216588).
+
 [^4]: Y. Guo. "Discontinuation of V8 support for Intel chips without SSE2/CMOV." v8-users mailing list, 9 May 2014. [https://groups.google.com/g/v8-users/c/cIVgTxcDrNI](https://groups.google.com/g/v8-users/c/cIVgTxcDrNI).
+
 [^5]: Wikipedia. "SSE2." [https://en.wikipedia.org/wiki/SSE2](https://en.wikipedia.org/wiki/SSE2).
+
 [^6]: F. Rieseberg. "Discontinuing support for 32-bit Linux." Electron blog, 4 March 2019. [https://www.electronjs.org/blog/linux-32bit-support](https://www.electronjs.org/blog/linux-32bit-support). It gives March 2016 for Chrome.
+
 [^7]: Node.js. "Building Node.js", version 20: x86 Linux is listed as "Experimental", "Downgraded as of Node.js 10". [https://github.com/nodejs/node/blob/v20.x/BUILDING.md](https://github.com/nodejs/node/blob/v20.x/BUILDING.md).
+
 [^8]: Debian. "Release Notes for Debian 13 (trixie)", section 5.1.2, "Reduced support for i386". [https://www.debian.org/releases/trixie/release-notes/issues.en.html](https://www.debian.org/releases/trixie/release-notes/issues.en.html).
+
 [^9]: Mozilla. "Firefox 32-bit Linux Support to End in 2026." 5 September 2025. [https://blog.mozilla.org/futurereleases/2025/09/05/firefox-32-bit-linux-support-to-end-in-2026/](https://blog.mozilla.org/futurereleases/2025/09/05/firefox-32-bit-linux-support-to-end-in-2026/). It promised security updates for ESR 140 until at least September 2026.
+
 [^10]: Node.js. "unofficial-builds." GitHub. The recipe `linux-x86` is in the list of archived recipes, with the note "v20 was the last eligible line". [https://github.com/nodejs/unofficial-builds](https://github.com/nodejs/unofficial-builds). The builds: [https://unofficial-builds.nodejs.org/download/release/](https://unofficial-builds.nodejs.org/download/release/). Both checked on 25 December 2026.
+
 [^11]: antiX Linux. "antiX-26 released." 21 March 2026. [https://antixlinux.com/antix-26-released/](https://antixlinux.com/antix-26-released/).
+
 [^12]: J. Corbet. "The future of 32-bit support in the kernel." LWN.net, 1 September 2025. [https://lwn.net/Articles/1035727/](https://lwn.net/Articles/1035727/).
+
 [^13]: FEAScript. "FEAScript-benchmark: retro machines." GitHub. [https://github.com/FEAScript/FEAScript-benchmark/tree/main/retro](https://github.com/FEAScript/FEAScript-benchmark/tree/main/retro).
+
 [^14]: D. Monniaux. "The pitfalls of verifying floating-point computations." ACM Transactions on Programming Languages and Systems 30(3), 2008. [https://arxiv.org/abs/cs/0701192](https://arxiv.org/abs/cs/0701192).
+
 [^15]: Ecma International. "ECMAScript Language Specification." Standard ECMA-262, the Number type and the Math object. [https://tc39.es/ecma262/](https://tc39.es/ecma262/).
+
 [^16]: Intel. "Intel Processor N100 (6M Cache, up to 3.40 GHz)." Launched in the first quarter of 2023. [https://www.intel.com/content/www/us/en/products/sku/231803/intel-processor-n100-6m-cache-up-to-3-40-ghz.html](https://www.intel.com/content/www/us/en/products/sku/231803/intel-processor-n100-6m-cache-up-to-3-40-ghz.html).
+
 [^17]: V8. "Launching Ignition and TurboFan." 15 May 2017. [https://v8.dev/blog/launching-ignition-and-turbofan](https://v8.dev/blog/launching-ignition-and-turbofan).
+
 [^18]: B. M. Irons. "A frontal solution program for finite element analysis." International Journal for Numerical Methods in Engineering 2(1), 5–32, 1970. [https://doi.org/10.1002/nme.1620020104](https://doi.org/10.1002/nme.1620020104). For the method and its use on computers with little memory: Wikipedia. "Frontal solver." [https://en.wikipedia.org/wiki/Frontal_solver](https://en.wikipedia.org/wiki/Frontal_solver).
+
 [^19]: FEAScript. "Changelog", version 0.4.0, 13 November 2026. [https://github.com/FEAScript/FEAScript-core/blob/main/CHANGELOG.md](https://github.com/FEAScript/FEAScript-core/blob/main/CHANGELOG.md).
+
 [^20]: A. Gholami et al. "AI and Memory Wall." IEEE Micro 44(3), 33–39, 2024. [https://arxiv.org/abs/2403.14123](https://arxiv.org/abs/2403.14123).
+
 [^21]: TOP500. "HPCG – November 2026." [https://top500.org/lists/hpcg/2026/11/](https://top500.org/lists/hpcg/2026/11/). About the test: [https://www.hpcg-benchmark.org/](https://www.hpcg-benchmark.org/).
+
 [^22]: N. Chamakos. "JavaScript for Scientific Computations: Oxymoron or a Real Possibility?" FEAScript blog, 4 April 2025. [https://blog.feascript.com/opinion/2025/04/04/javascript-for-scientific-computations.html](/opinion/2025/04/04/javascript-for-scientific-computations.html).
