@@ -13,7 +13,7 @@ The PlayStation 2 is the best-selling game console of all time, with 160 million
 
 It is also a computer where infinity does not exist.
 
-After the [Atari Jaguar](TODO-link) and the [PSP](TODO-link), this is our third console. FEAScript is still the same JavaScript file. And as before, **everything here ran in an emulator**. My own console is waiting for its turn.
+After the [Atari Jaguar](TODO-link) and the [PSP](TODO-link), this is our third console. FEAScript is still the same JavaScript file. The PSP was a real one. This time, as with the Jaguar, **everything ran in an emulator**. My own PlayStation 2 is waiting for its turn.
 
 ---
 
@@ -38,16 +38,18 @@ So we did not use this part of the Emotion Engine for the solver at all. As on t
 
 _The screen of the PlayStation 2, in the emulator PCSX2 [^4]._
 
-All six meshes pass. Next to the other two consoles, all in emulators, with the same JavaScript engine (Duktape [^5]):
+All six meshes pass. Next to the other two consoles, with the same JavaScript engine (Duktape [^5]):
 
-| | Atari Jaguar (1993) | PlayStation 2 (2000) | PSP (2004) |
+| | Atari Jaguar (1993), emulator | PlayStation 2 (2000), emulator | PSP (2004), real console |
 |---|---:|---:|---:|
-| Plate, 441 nodes | 2224 s | 13.4 s | 8.8 s |
-| Plate, 1681 nodes | Does not fit | 107 s | 73.5 s |
-| Gamepad, mesh | Not tried | 17.5 s | 9.9 s |
-| Gamepad, solution | Not tried | 57.9 s | 37.5 s |
+| Plate, 441 nodes | 2224 s | 13.4 s | 20.7 s |
+| Plate, 1681 nodes | Does not fit | 107 s | 171 s |
+| Gamepad, mesh | Not tried | 17.5 s | 26.8 s |
+| Gamepad, solution | Not tried | 57.9 s | 91.3 s |
 
-The small PSP is ahead of the big PlayStation 2. I would not read too much into this. The two emulators estimate the time in different ways, and neither counts everything that a real console has to wait for. The real race needs the real machines.
+The big PlayStation 2 is ahead of the small PSP. I would not read too much into this. In its own emulator, the PSP needed only 8.8 s for the 441 nodes, and it would have won. Then the real one took 2.3 times longer.
+
+We do not know yet how far from the truth the emulator of the PlayStation 2 is. The real race needs two real machines.
 
 ---
 

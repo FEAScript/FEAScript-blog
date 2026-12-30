@@ -39,18 +39,18 @@ Before the console, we tried the page in a new browser, after removing typed arr
 
 TODO: a photo of the TV.
 
-| Nodes | PlayStation 3, its browser | PlayStation 2, Duktape (emulator) | PSP, Duktape (emulator) |
+| Nodes | PlayStation 3, its browser | PlayStation 2, Duktape (emulator) | PSP, Duktape (real console) |
 |---:|---:|---:|---:|
-| 25 | TODO | 0.36 s | 0.22 s |
-| 121 | TODO | 2.34 s | 1.49 s |
-| 289 | TODO | 7.34 s | 4.79 s |
-| 441 | TODO | 13.4 s | 8.84 s |
-| 961 | TODO | 43.7 s | 29.4 s |
-| 1681 | TODO | 107 s | 73.5 s |
-| Gamepad, mesh | TODO | 17.5 s | 9.9 s |
-| Gamepad, solution | TODO | 57.9 s | 37.5 s |
+| 25 | TODO | 0.36 s | 0.54 s |
+| 121 | TODO | 2.34 s | 3.46 s |
+| 289 | TODO | 7.34 s | 11.1 s |
+| 441 | TODO | 13.4 s | 20.7 s |
+| 961 | TODO | 43.7 s | 68.5 s |
+| 1681 | TODO | 107 s | 171 s |
+| Gamepad, mesh | TODO | 17.5 s | 26.8 s |
+| Gamepad, solution | TODO | 57.9 s | 91.3 s |
 
-_This is not a fair race: another JavaScript engine, and a real console next to emulators._
+_This is not a fair race: the PlayStation 3 uses another JavaScript engine, and the times of the PlayStation 2 are from an emulator._
 
 TODO: did it finish, did it run out of memory, did the browser complain about a slow script?
 
