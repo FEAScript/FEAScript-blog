@@ -66,17 +66,12 @@ First, the plate from the last post. The exact answer is known, so every result 
 
 _Time of one solve, with the processor set to 333 MHz. The emulator is PPSSPP [^4]. The errors are the same in both._
 
-![The screen of the PSP: a table with six meshes, all with the word PASS, and a small picture of the plate, blue at the bottom and red at the top](/assets/images/2027-03-15-psp/table.png)
-
-_The screen of the real PSP, saved by our program after the last test._
-
 The 441 nodes that needed 37 minutes on the emulated Jaguar need 21 seconds here. That is about 100 times faster, eleven years later.
 
 And next to a computer of today?
 
 | 441 nodes | Time | Next to the PSP |
 |---|---:|---:|
-| Atari Jaguar, in an emulator | 2224 s | About 110 times slower |
 | **PSP** | **20.7 s** | |
 | My PC, with the same Duktape | 0.055 s | About 380 times faster |
 | My PC, with Node.js | 0.0015 s | About 14,000 times faster |
@@ -89,9 +84,9 @@ The last two rows are the same computer. Only the JavaScript engine changes, and
 
 Look at the two columns of times. The real console needs about 2.3 times longer than the emulator said, on almost every mesh.
 
-We ran everything a second time, to be sure. The processor was at 333 MHz, every bit was the same, and the times were 4 to 7% longer. We do not know why. The emulator, on the other hand, gives the same times on every run.
-
 The emulator is not wrong. It is made to run games well, and it only estimates the time. We did not measure where the difference comes from. Our guess is the memory: a real processor often has to wait for it, and a JavaScript engine reads a lot of it.
+
+We ran everything twice. The second run gave the same bits, but it was 4 to 7% slower, and we do not know why.
 
 The answers are another story. There, the emulator was right **to the last bit**.
 
@@ -159,7 +154,7 @@ JavaScript has a rule about this. Since 2019, equal items must stay in the order
 
 **Fingerprints are cheap.** One line of output found this, and no picture would have.
 
-**Trust an emulator for the answer, not for the time.** Ours gave every bit correctly, and less than half of the real time.
+**An emulator is not the console.** Ours gave every bit correctly. But it gave less than half of the real time, and it started a program that the real PSP refused.
 
 Next: the best-selling console of all time.
 
