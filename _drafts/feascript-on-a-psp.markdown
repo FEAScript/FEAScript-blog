@@ -24,7 +24,7 @@ _FEAScript on my PSP. It made this mesh, and then solved it. The photo is from t
 
 ## The Machine
 
-The PSP came out in Japan in December 2004, and sold more than 80 million units [^1]. Inside is a MIPS processor that runs at up to 333 MHz [^1].
+The PSP came out in Japan in December 2004, and sold more than 80 million units [^1]. Inside is a MIPS processor called Allegrex, which runs at up to 333 MHz [^1].
 
 For us, two things matter:
 
