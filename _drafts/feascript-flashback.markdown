@@ -280,7 +280,7 @@ Mostly we did this because it was fun. But I see three lessons.
 
 The browser of 2001 had the right numbers, and engineers already had the right idea: finite elements in a web page, from any computer. Our engineer of 2001 is not real, but the solver on that page is. It took some more years for the two to meet.
 
-But one thing is still missing. Everything here ran on a modern PC. So the next step is the real one: a Pentium 4, Windows 98 and the real Internet Explorer 6. Will it give the same bits? I do not know yet. That is the next post.
+But one thing is still missing. Everything here ran on a modern PC. So the next step is the real one: a Pentium 4, Windows 98 and the real Internet Explorer 6. Will it give the same bits? I do not know yet. That is a later post.
 
 ---
 

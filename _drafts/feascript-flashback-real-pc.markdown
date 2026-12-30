@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "FEAScript Flashback, Part 2: The Real Internet Explorer 6"
-date: 2027-02-15
+date: 2027-04-26
 categories: [Benchmarks]
 tags: [FEAScript, FEM, JavaScript, Internet Explorer, Windows 98, Pentium 4, HFEM, Retro]
 ---
