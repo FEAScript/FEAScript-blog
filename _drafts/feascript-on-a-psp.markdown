@@ -70,6 +70,19 @@ _The screen of the real PSP, saved by our program after the last test._
 
 The 441 nodes that needed 37 minutes on the emulated Jaguar need 21 seconds here. That is about 100 times faster, eleven years later.
 
+And next to a computer of today?
+
+| 441 nodes | Time | Next to the PSP |
+|---|---:|---:|
+| Atari Jaguar, in an emulator | 2224 s | About 110 times slower |
+| **PSP** | **20.7 s** | |
+| My PC, with the same Duktape | 0.055 s | About 380 times faster |
+| My PC, with Node.js | 0.0015 s | About 14,000 times faster |
+
+_The PC has an AMD Ryzen 5 9600X._
+
+The last two rows are the same computer. Only the JavaScript engine changes, and it makes a difference of almost 40 times. Node.js compiles the busy parts of the program to machine code. Duktape does not.
+
 ### An emulator is not a stopwatch
 
 Look at the two columns of times. The real console needs about 2.3 times longer than the emulator said, on almost every mesh.
