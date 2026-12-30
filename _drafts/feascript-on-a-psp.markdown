@@ -37,6 +37,8 @@ For us, two things matter:
 
 We did not write a new solver. The PSP runs FEAScript 0.4.3, unchanged, in Duktape [^3], the small JavaScript engine that we used on the Jaguar. Our own part is a few hundred lines of C, for the screen, the clock and the files.
 
+I still find it a little amazing. Nobody at Sony planned for this in 2004, and the PSP does not know that it is running JavaScript.
+
 ### "The data is corrupted"
 
 It ran in an emulator first, without a problem. Then we copied it to the memory card of the real PSP, pressed X, and got this:
