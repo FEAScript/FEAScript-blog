@@ -7,13 +7,18 @@ tags: [FEAScript, FEM, JavaScript, PSP, Mesh Generation, Emulation, Retro]
 ---
 
 <!-- DRAFT. The date is a placeholder, after the Atari Jaguar post.
-     TODO: the link to the Jaguar post; run it on the real PSP and replace the emulator numbers, or keep the text that says "emulator"; a photo of the console; publish FEAScript-retro first, because it is linked. -->
+     TODO: the link to the Jaguar post; publish FEAScript-retro first, because it is linked.
+     The numbers are from the real PSP-3004, 30 December 2026. The raw files are in FEAScript-assets/runs/psp-3004. -->
 
 What should a game console simulate? A game controller, of course.
 
-In the [last post](TODO-link), we put FEAScript on an Atari Jaguar from 1993, and it solved a square plate in 37 minutes. This time, we gave the same JavaScript to a Sony PSP. The same plate takes 9 seconds. So we had time for something more interesting than a square.
+In the [last post](TODO-link), we put FEAScript on an Atari Jaguar from 1993, and it solved a square plate in 37 minutes. This time, we gave the same JavaScript to a Sony PSP. The same plate takes 21 seconds. So we had time for something more interesting than a square.
 
-One thing before we start: **everything here ran in an emulator**. The real console is the next step.
+And one more thing is new. The Jaguar was an emulator, a program that behaves like the console. This time, **everything ran on the real one**: my own PSP-3004.
+
+![A black PSP on a wooden desk. Its screen shows a gamepad covered by a mesh of triangles, with red grips and a blue top](/assets/images/2027-03-15-psp/psp.jpg)
+
+_FEAScript on my PSP. It made this mesh, and then solved it. The photo is from the second run, so its times are a little longer than those below._
 
 ---
 
@@ -32,20 +37,48 @@ For us, two things matter:
 
 We did not write a new solver. The PSP runs FEAScript 0.4.3, unchanged, in Duktape [^3], the small JavaScript engine that we used on the Jaguar. Our own part is a few hundred lines of C, for the screen, the clock and the files.
 
+### "The data is corrupted"
+
+It ran in an emulator first, without a problem. Then we copied it to the memory card of the real PSP, pressed X, and got this:
+
+> The game could not be started. The data is corrupted.
+
+Nothing was corrupted. The PSP starts only signed programs, and ours was not signed. The emulator does not mind. The console does, and its message sends you to look for the wrong problem.
+
+We thought that we needed custom firmware, a modified system for the console. We did not. The open-source tools for the PSP [^6] can also sign a program, with one line in the build file. After that, FEAScript started from the normal menu, on the normal firmware.
+
+---
+
+## The Plate
+
 First, the plate from the last post. The exact answer is known, so every result can be checked:
 
-| Nodes | Time | Largest error |
-|---:|---:|---:|
-| 25 | 0.22 s | 3.6 × 10⁻¹⁵ |
-| 121 | 1.49 s | 3.1 × 10⁻¹⁵ |
-| 289 | 4.79 s | 1.1 × 10⁻¹⁴ |
-| 441 | 8.84 s | 2.1 × 10⁻¹⁴ |
-| 961 | 29.4 s | 1.8 × 10⁻¹⁴ |
-| 1681 | 73.5 s | 4.3 × 10⁻¹⁴ |
+| Nodes | Real PSP | Emulator | Largest error |
+|---:|---:|---:|---:|
+| 25 | 0.54 s | 0.22 s | 3.6 × 10⁻¹⁵ |
+| 121 | 3.46 s | 1.49 s | 3.1 × 10⁻¹⁵ |
+| 289 | 11.1 s | 4.79 s | 1.1 × 10⁻¹⁴ |
+| 441 | 20.7 s | 8.84 s | 2.1 × 10⁻¹⁴ |
+| 961 | 68.5 s | 29.4 s | 1.8 × 10⁻¹⁴ |
+| 1681 | 171 s | 73.5 s | 4.3 × 10⁻¹⁴ |
 
-_One solve, in the PPSSPP emulator [^4], with the processor at 333 MHz._
+_Time of one solve, with the processor set to 333 MHz. The emulator is PPSSPP [^4]. The errors are the same in both._
 
-The 441 nodes that needed 37 minutes on the emulated Jaguar need 9 seconds here. That is 250 times faster, eleven years later.
+![The screen of the PSP: a table with six meshes, all with the word PASS, and a small picture of the plate, blue at the bottom and red at the top](/assets/images/2027-03-15-psp/table.png)
+
+_The screen of the real PSP, saved by our program after the last test._
+
+The 441 nodes that needed 37 minutes on the emulated Jaguar need 21 seconds here. That is about 100 times faster, eleven years later.
+
+### An emulator is not a stopwatch
+
+Look at the two columns of times. The real console needs about 2.3 times longer than the emulator said, on almost every mesh.
+
+We ran everything a second time, to be sure. The processor was at 333 MHz, every bit was the same, and the times were 4 to 7% longer. We do not know why. The emulator, on the other hand, gives the same times on every run.
+
+The emulator is not wrong. It is made to run games well, and it only estimates the time. We did not measure where the difference comes from. Our guess is the memory: a real processor often has to wait for it, and a JavaScript engine reads a lot of it.
+
+The answers are another story. There, the emulator was right **to the last bit**.
 
 ---
 
@@ -58,19 +91,30 @@ So we drew a gamepad: two grips, a cross, two sticks and four buttons, which mak
 The interesting part comes before the physics. Somebody has to cut this shape into elements, and normally this is a job for a PC. Here, **the console makes the mesh itself**. FEAScript has a triangle mesh generator, and it is JavaScript like the rest:
 
 ```javascript
-var mesh = FEAScript.generateTriangleMesh(geometry, { size: 0.008, minAngle: 25, elementOrder: "quadratic" });
+var mesh = FEAScript.generateTriangleMesh(geometry, {
+  size: 0.008,
+  minAngle: 25,
+  elementOrder: "quadratic",
+});
 
 model.setMesh(mesh);
-model.addBoundaryCondition("hand", { type: "constantTemperature", temperature: 34 });
-model.addBoundaryCondition("air", { type: "convection", h: 10, ambientTemperature: 20 });
+model.addBoundaryCondition("hand", {
+  type: "constantTemperature",
+  temperature: 34,
+});
+model.addBoundaryCondition("air", {
+  type: "convection",
+  h: 10,
+  ambientTemperature: 20,
+});
 model.addBoundaryCondition("hole", { type: "symmetry" });
 ```
 
-![The screen of the emulated PSP: a gamepad with a cross, two sticks and four buttons as holes, covered by a mesh of triangles. The grips are red and the top is blue](/assets/images/2027-03-15-psp/gamepad.png)
+![The screen of the PSP: a gamepad with a cross, two sticks and four buttons as holes, covered by a mesh of triangles. The grips are red and the top is blue](/assets/images/2027-03-15-psp/gamepad.png)
 
-_The screen of the PSP, in the emulator. Red is 34 °C, dark blue is 20.9 °C._
+_The screen of the real PSP. Red is 34 °C, dark blue is 20.9 °C._
 
-It needs 10 seconds for a mesh of 555 triangles with 1257 nodes, and 38 seconds for the solution. The heat of the hands does not travel far. Plastic is a poor conductor, and the middle of the gamepad stays close to the temperature of the room.
+It needs 27 seconds for a mesh of 555 triangles with 1257 nodes, and 91 seconds for the solution. (The emulator said 10 and 38.) The heat of the hands does not travel far. Plastic is a poor conductor, and the middle of the gamepad stays close to the temperature of the room.
 
 There is no exact answer for this shape, so we checked it in another way. We solved it again on a PC with 6,431 triangles, and the coldest point moved by 0.02 °C.
 
@@ -78,7 +122,7 @@ There is no exact answer for this shape, so we checked it in another way. We sol
 
 ## The Bug That Came and Went
 
-The Jaguar taught us to expect the same bits everywhere. So the program prints a fingerprint: one number, made from all the bits of the result. For the plate, the fingerprints of the PSP and the PC were equal.
+We found this one before the real console, in the emulator. The Jaguar taught us to expect the same bits everywhere. So the program prints a fingerprint: one number, made from all the bits of the result. For the plate, the fingerprints of the PSP and the PC were equal.
 
 For the gamepad, they were not.
 
@@ -88,7 +132,7 @@ A computer that changes its mind is usually rolling dice somewhere, and this one
 
 Every one of these meshes was good, and every temperature was right. They were just not the same.
 
-JavaScript has a rule about this. Since 2019, equal items must stay in the order in which they came [^5]. Duktape follows an older version of the language, which did not ask for it. We gave it a sort that keeps the order, about 25 lines, and the dice were gone. PSP and PC: **the same mesh and the same temperatures, to the last bit**.
+JavaScript has a rule about this. Since 2019, equal items must stay in the order in which they came [^5]. Duktape follows an older version of the language, which did not ask for it. We gave it a sort that keeps the order, about 25 lines, and the dice were gone. Emulator, real PSP and PC: **the same mesh and the same temperatures, to the last bit**.
 
 ---
 
@@ -99,6 +143,8 @@ JavaScript has a rule about this. Since 2019, equal items must stay in the order
 **"The same input" is not enough for "the same output".** If your results change a little from run to run, look for the dice. They can hide in something as innocent as a sort.
 
 **Fingerprints are cheap.** One line of output found this, and no picture would have.
+
+**Trust an emulator for the answer, not for the time.** Ours gave every bit correctly, and less than half of the real time.
 
 Next: the best-selling console of all time.
 
@@ -125,4 +171,5 @@ _FEAScript is not affiliated with Sony. PSP is a trademark of its owner._
 [^2]: Wikipedia. "PlayStation Portable hardware." [https://en.wikipedia.org/wiki/PlayStation_Portable_hardware](https://en.wikipedia.org/wiki/PlayStation_Portable_hardware). TODO: a source for "32 bits only".
 [^3]: Duktape. [https://duktape.org/](https://duktape.org/). We used version 2.7.0. The random choice is in its source code, in the function `duk__array_qsort`.
 [^4]: PPSSPP. [https://www.ppsspp.org/](https://www.ppsspp.org/). We used version 2.0.2.
+[^6]: PSPDEV, an open-source toolchain for the PSP. [https://github.com/pspdev/pspdev](https://github.com/pspdev/pspdev).
 [^5]: Ecma International. "ECMAScript 2019 Language Specification", ECMA-262, 10th edition, June 2019, `Array.prototype.sort`. [https://262.ecma-international.org/10.0/](https://262.ecma-international.org/10.0/).
