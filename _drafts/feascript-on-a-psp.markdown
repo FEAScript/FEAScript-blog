@@ -29,7 +29,7 @@ The PSP came out in Japan in December 2004, and sold more than 80 million units 
 For us, two things matter:
 
 - **There is enough memory.** Even the first model has 32 MB [^1], and our largest test runs on a PC with 8 MB. On the Jaguar, we counted kilobytes.
-- **The math unit is not for us.** The processor has one for decimal numbers [^2], but only for the short ones, of 32 bits, which are good enough for games. FEAScript works in double precision, with 64 bits. So here too, every addition is a small program made of integer instructions.
+- **The math unit is not for us.** The processor has one for decimal numbers, but only for the short ones, of 32 bits, which are good enough for games [^2]. FEAScript works in double precision, with 64 bits. So here too, every addition is a small program made of integer instructions.
 
 ---
 
@@ -181,7 +181,7 @@ _FEAScript is not affiliated with Sony. PSP is a trademark of its owner._
 ## References
 
 [^1]: Wikipedia. "PlayStation Portable." [https://en.wikipedia.org/wiki/PlayStation_Portable](https://en.wikipedia.org/wiki/PlayStation_Portable).
-[^2]: Wikipedia. "PlayStation Portable hardware." [https://en.wikipedia.org/wiki/PlayStation_Portable_hardware](https://en.wikipedia.org/wiki/PlayStation_Portable_hardware). TODO: a source for "32 bits only".
+[^2]: PPSSPP. "Allegrex overview." [https://www.ppsspp.org/docs/psp-hardware/cpu/allegrex-overview/](https://www.ppsspp.org/docs/psp-hardware/cpu/allegrex-overview/). "Single precision" means numbers of 32 bits.
 [^3]: Duktape. [https://duktape.org/](https://duktape.org/). We used version 2.7.0. The random choice is in its source code, in the function `duk__array_qsort`.
 [^4]: PPSSPP. [https://www.ppsspp.org/](https://www.ppsspp.org/). We used version 2.0.2.
 [^6]: PSPDEV, an open-source toolchain for the PSP. [https://github.com/pspdev/pspdev](https://github.com/pspdev/pspdev).
