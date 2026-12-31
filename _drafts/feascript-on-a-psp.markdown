@@ -80,6 +80,8 @@ _The PC has an AMD Ryzen 5 9600X._
 
 The last two rows are the same computer. Only the JavaScript engine changes, and it makes a difference of almost 40 times. Node.js compiles the busy parts of the program to machine code. Duktape does not.
 
+So our times say more about the engine than about the PSP. If you write for the console itself, it can do much more. LlamaPSP [^7], a project by Emilio Dalla Torre, runs a small language model with 30 million parameters on a PSP, at about 4 tokens per second. It uses the vector unit that was made for 3D games, with 32-bit numbers. We wanted the opposite: the same JavaScript and the same 64-bit numbers as everywhere else.
+
 ### An emulator is not a stopwatch
 
 Look at the two columns of times. The real console needs about 2.3 times longer than the emulator said, on almost every mesh.
@@ -182,4 +184,5 @@ _FEAScript is not affiliated with Sony. PSP is a trademark of its owner._
 [^3]: Duktape. [https://duktape.org/](https://duktape.org/). We used version 2.7.0. The random choice is in its source code, in the function `duk__array_qsort`.
 [^4]: PPSSPP. [https://www.ppsspp.org/](https://www.ppsspp.org/). We used version 2.0.2.
 [^6]: PSPDEV, an open-source toolchain for the PSP. [https://github.com/pspdev/pspdev](https://github.com/pspdev/pspdev).
+[^7]: E. Dalla Torre. "LlamaPSP." GitHub. [https://github.com/emiliodallatorre/LlamaPSP](https://github.com/emiliodallatorre/LlamaPSP).
 [^5]: Ecma International. "ECMAScript 2019 Language Specification", ECMA-262, 10th edition, June 2019, `Array.prototype.sort`. [https://262.ecma-international.org/10.0/](https://262.ecma-international.org/10.0/).
