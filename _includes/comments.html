@@ -1,0 +1,37 @@
+<!-- Comments, kept in the GitHub Discussions of this repository by https://giscus.app.
+     Nothing is loaded from giscus.app until the reader asks for it, except after signing in, when GitHub sends the reader back here -->
+<section class="comments" id="comments">
+  <h2>Comments</h2>
+  <p>Questions, corrections or ideas? You need a GitHub account to write, but not to read.</p>
+  <button type="button" id="show-comments">Show comments</button>
+  <p class="comments-note">This loads the comments from giscus.app and GitHub.</p>
+  <div class="giscus"></div>
+  <noscript><p><a href="https://github.com/{{ site.giscus.repo }}/discussions">Read the comments on GitHub</a></p></noscript>
+</section>
+<script>
+  (() => {
+    const button = document.getElementById("show-comments");
+    const show = () => {
+      const script = document.createElement("script");
+      script.src = "https://giscus.app/client.js";
+      script.crossOrigin = "anonymous";
+      Object.assign(script.dataset, {
+        repo: "{{ site.giscus.repo }}",
+        repoId: "{{ site.giscus.repo_id }}",
+        category: "{{ site.giscus.category }}",
+        categoryId: "{{ site.giscus.category_id }}",
+        mapping: "pathname",
+        strict: "1",
+        reactionsEnabled: "1",
+        emitMetadata: "0",
+        inputPosition: "top",
+        theme: "light",
+        lang: "en",
+      });
+      document.querySelector(".comments-note").remove();
+      button.replaceWith(script);
+    };
+    button.addEventListener("click", show);
+    if (new URLSearchParams(location.search).has("giscus")) show();
+  })();
+</script>

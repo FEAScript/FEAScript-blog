@@ -31,6 +31,14 @@ linkedin_username: feascript
 bluesky_username: feascript.com
 discord_invite_url: "https://discord.gg/3DVjNcuW4f"
 
+# Comments under the posts (_includes/comments.html), kept in this repository's GitHub Discussions.
+# `comments: false` in the front matter turns them off for one post.
+giscus:
+  repo: FEAScript/FEAScript-blog
+  repo_id: R_kgDOOSAusg
+  category: Announcements
+  category_id: DIC_kwDOOSAuss4DO-_9
+
 # Default byline for posts (override per post with `author:` in front matter)
 defaults:
   - scope:
